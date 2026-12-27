@@ -1,0 +1,1698 @@
+<!doctype html>
+<html lang="ru" data-model="0">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#031712">
+<title>Rolex — Submariner | N1ks</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%23083c2b'/%3E%3Cpath d='M4 10L13 21 11 7 18 20 20 5 22 20 29 7 27 21 36 10 29 30Q20 35 11 30Z' fill='%23efe5c8'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Marcellus&display=swap">
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--pad:clamp(28px,5vw,110px);--h:100vh;--h:100svh;--mint:#a0f3d3;--light:#d0ffea;--hue:158;--ink:#020b09;--detail:0;--cy:calc(var(--h)*.38);--track:rgba(235,255,249,.23);--serif:Marcellus,'Times New Roman',serif}
+html[data-model="1"]{--mint:#edd097;--light:#ffebc6;--hue:37;--ink:#0e0d0b}
+html[data-model="2"]{--mint:#aacffe;--light:#e1edff;--hue:216;--ink:#040b18}
+html[data-model="3"]{--mint:#ffb3aa;--light:#ffe6db;--ink:#130911}
+html[data-model="4"]{--mint:#beddea;--light:#edfbff;--ink:#0c1013}
+body{margin:0;background:var(--ink);font:500 15px/1.5 Manrope,Arial,sans-serif;color:#f9faf8;overflow-x:hidden;-webkit-font-smoothing:antialiased;transition:background 1s}
+html{scrollbar-width:none;scroll-behavior:auto}
+::-webkit-scrollbar{display:none}
+button,a{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
+button{padding:0;background:none;border:none;cursor:pointer}
+a{text-decoration:none}
+button:focus-visible,a:focus-visible{outline:2px solid var(--mint);outline-offset:5px}
+svg{display:block;flex:none}
+h1,h2,p{margin:0}
+[hidden]{display:none!important}
+#world,#stage,#sky,.mood,#grain,#light,#stage canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#world{z-index:-1;isolation:isolate;overflow:hidden}
+.mood{opacity:0;transition:opacity 1.1s;background:radial-gradient(ellipse 60% 72% at 50% 32%,#137050 0,#07513b 26%,#023426 51%,#011d17 72%,#010d0a 98%)}
+.gold{background:radial-gradient(ellipse 63% 74% at 50% 30%,#775934 0,#42382c 30%,#252322 57%,#101113 80%,#08090a)}
+.blue{background:radial-gradient(ellipse 63% 78% at 50% 28%,#2059a1,#103b79 30%,#082451 50%,#06162f 70%,#020815 96%)}
+.meridian{background:radial-gradient(ellipse 49% 75% at 30% 35%,#28478b99,transparent 92%),radial-gradient(ellipse 52% 70% at 70% 36%,#8d2335da,transparent 89%),radial-gradient(ellipse at 50% 22%,#631f3a,#160f21 62%,#080611 93%)}
+.summit{background:radial-gradient(ellipse 62% 73% at 50% 28%,#58727e,#35434a 32%,#1d282f 53%,#0d151a 74%,#06090b 95%)}
+[data-model="0"] .green,[data-model="1"] .gold,[data-model="2"] .blue,[data-model="3"] .meridian,[data-model="4"] .summit{opacity:1}
+#light{background:linear-gradient(180deg,#0004,transparent 15%,transparent 55%,#0003 77%,#0006 100%),radial-gradient(ellipse 65% 100% at 50% 44%,transparent 42%,#0004 95%);z-index:1}
+#sky{opacity:.86;mix-blend-mode:screen}
+#grain{opacity:.064;background-repeat:repeat;mix-blend-mode:screen;z-index:2}
+#world:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.56),rgba(0,0,0,.38) 36%,transparent 87%);opacity:var(--detail);z-index:3}
+#clockring{position:fixed;top:var(--cy);left:50%;width:min(calc(var(--h)*.673),78vw);aspect-ratio:1;transform:translate(-50%,-50%);mask-image:linear-gradient(0deg,transparent,black 14%,black 94%,#0009);pointer-events:none;opacity:calc(1 - var(--detail))}
+/* Лёгкая коррекция только для часов, включая резервное изображение. */
+#stage{
+ overflow:hidden;z-index:0;
+ filter:contrast(1.035) saturate(1.04) drop-shadow(0 5px 8px rgb(0 0 0 / 16%));
+}
+#stage #poster{inset:auto;left:50%;top:var(--cy);height:min(calc(var(--h)*.604),89vw);width:auto;transform:translate(-50%,-50%) rotate(13deg);transition:opacity .35s}
+#touch{position:fixed;left:50%;top:var(--cy);transform:translate(-50%,-50%);width:min(53vh,66vw);height:min(62vh,94vw);z-index:3;cursor:grab;border-radius:42%;touch-action:none}
+#touch:active{cursor:grabbing}
+html:not(.webgl) #touch{pointer-events:none!important}
+header{display:flex;position:fixed;left:0;top:0;z-index:10;width:100%;align-items:center;justify-content:space-between;padding:clamp(22px,4vh,54px) var(--pad) 0;pointer-events:none}
+header>*{pointer-events:auto}
+header:before{content:"";position:absolute;inset:0 0 -50% 0;z-index:-1;background:linear-gradient(#000d,#0008 56%,transparent);opacity:var(--detail);pointer-events:none}
+[data-model="1"] #sky{filter:sepia(1) saturate(1.8);opacity:.58}
+[data-model="2"] #sky{filter:hue-rotate(58deg)}
+[data-model="3"] #sky{filter:grayscale(.65) hue-rotate(155deg);opacity:.65}
+[data-model="4"] #sky{filter:grayscale(.72) hue-rotate(36deg);opacity:.7}
+#sky{transition:filter .6s,opacity .6s}
+.lockup,.commands,.langs,.signature,.count,.hint,.pill,.spec,.chapter-no{display:flex;align-items:center}
+.brand{display:flex;flex-direction:column;align-items:center;color:#fff;gap:4px}
+.brand svg{width:37px;height:21px}
+.brand span{font:700 23px/.93 "Times New Roman",serif;letter-spacing:.03em;transform:scaleX(1.12)}
+.signature{color:rgba(249,255,253,.64);font-size:12px;gap:.34em;letter-spacing:.025em;white-space:nowrap}
+.signature b{font-weight:700;color:#fafcfb}
+.lockup .signature{border-left:1px solid var(--track);height:23px;margin-left:29px;padding-left:25px}
+.commands{gap:clamp(22px,3vw,54px)}
+.langs{gap:13px;text-shadow:0 1px 6px #000}
+.langs button{letter-spacing:.08em;font-size:12px;font-weight:600;color:#ffffff85;height:42px;transition:color .25s;position:relative;padding:0 2px}
+.langs button:hover,.langs button[aria-pressed=true]{color:white}
+.langs i{height:10px;width:1px;background:#ffffff45}
+.round{display:grid;place-items:center;border-radius:50%;border:1px solid #ffffff50;transition:background .35s,border-color .35s,transform .35s;backdrop-filter:blur(10px);background:#ffffff03}
+#fullscreen{width:44px;height:44px}
+.round:hover{background:#ffffff14;border-color:var(--light);transform:scale(1.06)}
+.round:active{transform:scale(.94)}
+main{position:relative;pointer-events:none;z-index:2}
+main button,main a,footer{pointer-events:auto}
+#hero,.chapter{position:relative;min-height:var(--h)}
+#hero{height:var(--h)}
+.browse{position:absolute;top:var(--cy);left:clamp(72px,14vw,370px);right:clamp(72px,14vw,370px);display:flex;justify-content:space-between;transform:translateY(-50%)}
+.browse button{width:clamp(56px,4.8vw,82px);aspect-ratio:1}
+.browse svg{width:45%;transition:translate .35s}
+#prev svg{transform:rotate(180deg)}
+#prev:hover svg{translate:-3px}
+#next:hover svg{translate:3px}
+.caption{position:absolute;left:0;right:0;bottom:calc(var(--h)*.055);display:flex;align-items:center;flex-direction:column;text-align:center}
+h1{font:400 min(9.1vh,9vw)/1.12 var(--serif);letter-spacing:-.035em;color:#fcfcf7;text-shadow:0 3px 30px #0003}
+.spec{justify-content:center;gap:14px;color:#d0dbd8;font-size:clamp(12px,1.65vh,17px);letter-spacing:.06em;margin:calc(var(--h)*.009) auto calc(var(--h)*.033);font-weight:500}
+.spec i{width:3px;height:3px;background:var(--mint);border-radius:50%}
+.pill{justify-content:center;gap:24px;min-height:clamp(47px,6.35vh,70px);padding:0 28px;font-size:14px;font-weight:600;letter-spacing:.025em;position:relative;border-radius:80px;border:1px solid #ffffff63;background:linear-gradient(120deg,#ffffff14,#ffffff06);box-shadow:inset 0 1px 1px #fff1,0 6px 44px #0001;backdrop-filter:blur(18px);transition:background .3s,border-color .3s,transform .3s}
+.pill svg{color:var(--light);transition:transform .4s}
+.pill:hover{border-color:var(--mint);background:#ffffff1c;transform:translateY(-2px)}
+.pill:hover svg{transform:translateY(3px)}
+.lower{position:absolute;left:var(--pad);right:var(--pad);bottom:calc(var(--h)*.055 + clamp(23px,3.17vh,35px));transform:translateY(50%);display:flex;align-items:center;justify-content:space-between}
+.count{gap:16px;font-size:14px;letter-spacing:.08em;font-variant-numeric:tabular-nums}
+.count b{font-weight:600}
+.count small{font-size:13px;color:#ffffff89}
+.line{width:clamp(110px,9vw,165px);display:flex;gap:3px;align-items:center}
+.line button{flex:1;height:40px;position:relative}
+.line button:after{content:"";position:absolute;top:50%;height:1px;background:#ffffff38;left:0;width:100%;transition:background .45s}
+.line button[aria-pressed=true]:after,.line button:hover:after{background:var(--light);box-shadow:0 0 10px #d0ffea50}
+.hint{font-size:13px;color:#ffffffb3;gap:13px;letter-spacing:.02em}
+.hint svg{color:#fff;transition:transform .5s}
+.hint:hover svg{transform:rotate(-15deg)}
+.chapter{display:flex;align-items:center;padding:calc(var(--h)*.135) 0 calc(var(--h)*.1) clamp(55px,10vw,220px)}
+.copy{max-width:580px;width:37vw;pointer-events:auto}
+.chapter-no{gap:15px;text-transform:uppercase;letter-spacing:.22em;font-size:12px;color:var(--mint);font-weight:600}
+.chapter-no:after{content:"";height:1px;background:currentColor;width:52px;opacity:.5}
+.chapter h2{font:400 clamp(46px,5vw,94px)/1.08 'Times New Roman',serif;letter-spacing:-.035em;margin:.39em 0 .36em;text-wrap:balance}
+.chapter p{font-size:clamp(15px,1.25vw,21px);line-height:1.8;color:#e2e8e7d9;font-weight:400;max-width:35em}
+.stats{display:grid;grid-template-columns:1fr 1fr;margin-top:clamp(25px,4.8vh,58px);padding:clamp(18px,2vw,34px) 0;border-radius:20px;border:1px solid #ffffff2b;background:linear-gradient(105deg,#ffffff0d,#ffffff04);backdrop-filter:blur(24px)}
+.stats>div{padding:0 clamp(18px,2.1vw,42px);display:grid;align-content:start;gap:5px}
+.stats>div+div{border-left:1px solid var(--track)}
+.stats span{font-size:clamp(12px,1vw,16px);color:#ccd5d7}
+.stats strong{font-size:clamp(19px,1.72vw,32px);letter-spacing:-.03em;line-height:1.25;font-weight:500;color:var(--light)}
+#home{margin-top:clamp(22px,4vh,56px);border-color:var(--mint);color:var(--light);animation:pulse 3.6s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 28px #ffffff19,inset 0 0 16px #ffffff10}}
+#home svg{rotate:180deg}
+#chapNav{position:fixed;z-index:6;top:50%;right:var(--pad);transform:translate(50%,-50%);display:grid;gap:4px;border:1px solid #ffffff19;padding:8px 1px;border-radius:50px;background:#0005;backdrop-filter:blur(18px);transition:opacity .35s,visibility .35s}
+#chapNav:not(.on){opacity:0;visibility:hidden}
+#chapNav button{padding:12px;position:relative;display:grid;place-items:center}
+#chapNav button:before{content:"";width:5px;height:5px;border-radius:50%;background:#fff7;transition:.3s}
+#chapNav button[aria-current=true]:before,#chapNav button:hover:before{background:var(--mint);box-shadow:0 0 0 5px var(--ink),0 0 0 6px var(--mint)}
+footer{display:flex;align-items:center;justify-content:space-between;gap:22px;padding:25px var(--pad);border-top:1px solid #ffffff24;position:relative;z-index:4;background:#0005;backdrop-filter:blur(20px)}
+footer p{font-size:11px;color:#ffffffa3}
+@media(max-width:950px) and (orientation:portrait){
+:root{--cy:calc(var(--h)*.39)}
+.browse{left:var(--pad);right:var(--pad)}
+#clockring{width:min(65svh,84vw)}
+#world:after{background:linear-gradient(0deg,#0009,transparent)}
+.chapter{align-items:flex-start;padding:calc(var(--h)*.485) 8vw 5vh}
+.copy{width:100%;max-width:100%}
+.chapter p{line-height:1.6;max-width:none}
+.chapter h2{font-size:5.4vw}
+.stats{margin-top:22px}
+#chapNav{right:4vw}
+}
+@media(max-width:720px) and (orientation:portrait){
+:root{--pad:6vw;--cy:calc(var(--h)*.40)}
+header{padding-top:calc(20px + env(safe-area-inset-top));align-items:center}
+.brand span{font-size:17px}
+.brand svg{width:27px;height:16px}
+.brand{gap:3px}
+.lockup .signature{padding-left:12px;margin-left:16px;font-size:10px;height:19px}
+.commands{gap:18px}
+.langs{gap:8px}
+.langs button{font-size:11px}
+#fullscreen{width:34px;height:34px}
+#fullscreen svg{width:14px}
+.browse{left:4vw;right:4vw}
+.browse button{width:clamp(36px,10vw,54px)}
+#stage #poster{height:min(52svh,105vw)}
+#clockring{width:min(60svh,91vw)}
+.caption{bottom:12.8%}
+h1{font-size:min(7.3svh,12.2vw)}
+.spec{font-size:12px;gap:10px;margin:1.1vh 0 2.8vh}
+.pill{font-size:13px;min-height:48px;padding:0 22px;gap:18px}
+.lower{bottom:5.8%}
+.hint{gap:8px;font-size:11px}
+.hint svg{width:32px}
+.count{gap:10px;font-size:12px}.count small{font-size:12px}
+.line{width:clamp(80px,25vw,130px)}
+.chapter{padding:calc(var(--h)*.465) 8vw 4vh 7vw}
+.chapter h2{font-size:clamp(32px,8.6vw,52px);margin:.35em 0 .4em}
+.chapter-no{font-size:10px}
+.chapter p{font-size:14px}
+.stats{margin-top:2.5vh;border-radius:15px;padding:15px 0}
+.stats>div{padding:0 4vw}
+.stats strong{font-size:clamp(16px,4.7vw,22px)}
+.stats span{font-size:11px}
+#home{margin-top:2.4vh}
+footer{flex-direction:column-reverse;text-align:center;gap:10px;padding:24px 9vw}
+}
+@media(max-width:385px){.commands{gap:10px}.lockup .signature{padding-left:8px;margin-left:11px}.langs{gap:5px}}
+@media(max-width:355px){#fullscreen{display:none}}
+@media(max-height:700px) and (orientation:landscape){
+header{padding-top:19px}.brand svg{width:30px;height:18px}.brand span{font-size:18px}.browse button{width:47px}
+.caption{bottom:4%}.pill{min-height:39px;font-size:12px;gap:15px;padding:0 20px}
+.chapter{padding:72px 0 32px 8vw}.chapter h2{font-size:6vh}.chapter p{line-height:1.5;font-size:13px}.stats{margin-top:15px;padding:14px 0}
+#home{margin-top:12px}.hint{font-size:11px;gap:8px}.copy{width:41vw}.lower{bottom:8%}
+}
+@media(max-height:530px) and (orientation:landscape){
+:root{--cy:calc(var(--h)*.33)}h1{font-size:8.2vh}.spec{margin:4px 0 8px;font-size:10px}
+#clockring{width:59vh}.pill{min-height:34px}#stage #poster{height:54vh}
+.hint span{display:none}.count{gap:8px;font-size:12px}.line{width:60px}
+.chapter-no{font-size:9px}.stats strong{font-size:16px}.stats span{font-size:10px}.stats>div{padding:0 12px}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition-duration:.01ms!important;animation:none!important}}
+#credits{color:var(--light);text-decoration:underline;text-underline-offset:3px;margin-left:.5em}
+#authors{background:var(--ink);border:1px solid var(--track);color:white;padding:clamp(25px,4vw,50px);width:min(91vw,580px);border-radius:25px}
+#authors::backdrop{background:#0009;backdrop-filter:blur(15px)}
+#authors form{float:right}
+#authors .round{width:35px;height:35px;font-size:21px}
+#authors h2{font:normal 32px/1.1 'Times New Roman',serif}
+#authors p{font-size:14px;margin-top:20px;color:#ddd;line-height:1.7}
+#authors a{color:var(--mint);border-bottom:1px solid var(--track)}
+html:has(dialog[open]){overflow:hidden}
+.note{font-size:11px;opacity:.68;margin-top:15px}
+@media(max-width:720px) and (orientation:portrait){
+ #chapNav{right:3.8vw;top:31%;background:#0004;padding:6px 0}
+ #chapNav button{padding:9px 8px}
+ .browse button{background:#0002}
+ #touch{width:63vw;height:min(52svh,105vw)}
+}
+@media(max-height:715px) and (orientation:portrait){
+ :root{--cy:calc(var(--h)*.38)}
+ .caption{bottom:11%}h1{font-size:min(6.85svh,12vw)}.spec{margin:4px 0 12px}
+ .pill{min-height:43px}.lower{bottom:5%}.stats{padding:12px 0}
+}
+@media(min-width:951px) and (max-aspect-ratio:11/10){
+ .chapter{padding-left:7vw}.copy{width:39vw}
+}
+@media(max-width:360px) and (max-height:610px) and (orientation:portrait){
+ .chapter{padding-top:calc(var(--h)*.458);padding-bottom:2vh}
+ .chapter h2{font-size:27px;margin:8px 0}
+ .chapter p{font-size:13px;line-height:1.45}
+ .stats{margin-top:12px;padding:10px 0}
+ .stats strong{font-size:15px}.stats span{font-size:10px}
+ #home{min-height:40px;margin-top:12px;padding:0 14px}
+}
+@media(max-height:360px) and (orientation:landscape){
+ .signature{font-size:10px}header{padding-top:11px}
+ .chapter{padding:60px 0 25px 7vw}
+ .chapter p{font-size:12px}.chapter h2{font-size:20px}.stats{padding:9px 0;margin-top:9px}
+ #home{min-height:30px;font-size:11px}
+}
+</style>
+</head>
+<body>
+<div id="world" aria-hidden="true">
+  <div class="mood green"></div><div class="mood gold"></div><div class="mood blue"></div>
+  <div class="mood meridian"></div><div class="mood summit"></div>
+  <canvas id="sky"></canvas><div id="light"></div><div id="grain"></div>
+  <canvas id="clockring" width="1500" height="1500"></canvas>
+</div>
+<div id="stage" aria-hidden="true"><canvas id="poster" width="940" height="1600"></canvas></div>
+<div id="touch" role="img"></div>
+<header>
+  <div class="lockup">
+    <a href="#hero" class="brand" aria-label="Rolex">
+      <svg viewBox="0 0 64 37" fill="currentColor" aria-hidden="true">
+        <circle cx="4" cy="9" r="3.35"/><circle cx="17" cy="4.8" r="3.3"/><circle cx="32" cy="3.7" r="3.3"/><circle cx="47" cy="4.8" r="3.3"/><circle cx="60" cy="9" r="3.35"/>
+        <path fill-rule="evenodd" d="M4 9 15 31Q17 36.5 32 36.5T49 31L60 9 44 25 47 5 37 24 32 4 27 24 17 5 20 25ZM19 31.6a13 2.9 0 1 0 26 0 13 2.9 0 1 0-26 0"/>
+      </svg><span>ROLEX</span>
+    </a>
+    <span class="signature"><span data-t="made"></span> <b>N1ks</b></span>
+  </div>
+  <div class="commands">
+    <nav class="langs" aria-label="Language"><button lang="ru" aria-pressed="true">RU</button><i></i><button lang="uk">UA</button><i></i><button lang="en">EN</button></nav>
+    <button class="round" id="fullscreen">
+      <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" fill="none" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15"/></svg>
+    </button>
+  </div>
+</header>
+<main>
+  <section id="hero" aria-labelledby="name">
+    <div class="browse">
+      <button id="prev" class="round"><svg aria-hidden="true" viewBox="0 0 32 24"><path id="arrow" d="M2 12H29M20 3l9 9-9 9" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button id="next" class="round"><svg aria-hidden="true" viewBox="0 0 32 24"><use href="#arrow"/></svg></button>
+    </div>
+    <div class="caption">
+      <div id="modelInfo" aria-live="polite"><h1 id="name">Submariner</h1><p class="spec"></p></div>
+      <button class="pill" id="explore"><span data-t="explore"></span><svg width="17" height="18" viewBox="0 0 18 20" aria-hidden="true"><path id="down" d="M9 1v17M2 11l7 7 7-7" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/></svg></button>
+    </div>
+    <div class="lower">
+      <nav class="count"><b id="current">01</b><div class="line"></div><small id="total"></small></nav>
+      <button class="hint" id="rotate">
+        <svg width="46" height="36" viewBox="0 0 50 38" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M7.2 13C-4 20 5 29 24 29c19 0 31-9 19-16M20 25l5 4-5 4"/>
+          <text x="25" y="19" stroke="none" text-anchor="middle" fill="currentColor" font-family="Arial" font-size="13">360°</text>
+        </svg><span data-t="rotate"></span>
+      </button>
+    </div>
+  </section>
+  <div id="chapters"></div>
+</main>
+<nav id="chapNav"></nav>
+<footer>
+  <p><span data-t="disclaimer"></span> <button id="credits" data-t="credits" aria-haspopup="dialog"></button></p><span class="signature"><span data-t="made"></span> <b>N1ks</b></span></footer>
+<dialog id="authors" aria-labelledby="authorsTitle">
+  <form method="dialog"><button class="round" data-close value="close">×</button></form>
+  <h2 id="authorsTitle" data-t="credits"></h2>
+  <p data-t="adaptation"></p>
+  <p>Submariner / GMT-Master II · <a href="https://sketchfab.com/3d-models/rolex-c3da71a695844157ace50f98ce873adf" target="_blank" rel="noopener noreferrer">Rolex — Next Retail</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></p>
+  <p>Daytona · <a href="https://github.com/mrdoob/three.js/blob/r185/examples/models/gltf/rolex.glb" target="_blank" rel="noopener noreferrer">rolex.glb — lo-th / Three.js</a> · <a href="https://github.com/mrdoob/three.js/blob/r185/LICENSE" target="_blank" rel="noopener noreferrer">MIT</a></p>
+  <p>Datejust / Explorer · <a href="https://sketchfab.com/3d-models/rolex-datejust-9ad3e4c91e91405d9fc526c8ef496d0e" target="_blank" rel="noopener noreferrer">Rolex Datejust — Yevhen Artamonov</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></p>
+</dialog>
+<!-- Three.js, including the watch example by lo-th, is distributed in a repository with this notice.
+The MIT License
+Copyright © 2010-2026 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+-->
+<script>
+'use strict';
+const $ = s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
+const root=document.documentElement, TAU=Math.PI*2, clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const tr={
+ close:['Закрыть','Закрити','Close'],
+ credits:['Авторы 3D-моделей','Автори 3D-моделей','3D model credits'],
+ note:['Схематическое изображение механизма','Схематичне зображення механізму','Illustrative movement layout'],
+ adaptation:['В моделях изменены масштаб, ориентация и материалы. Часть деталей заменена процедурной геометрией. Механизмы показаны схематично.','У моделях змінено масштаб, орієнтацію та матеріали. Частину деталей замінено процедурною геометрією. Механізми показано схематично.','The models have been rescaled, reoriented and refinished. Selected components use procedural geometry. The movements are illustrative.'],
+ made:['Сайт делал','Сайт робив','Made by'],
+ disclaimer:['Некоммерческий концепт для портфолио. Проект не связан с Rolex SA.','Некомерційний концепт для портфоліо. Проєкт не пов’язаний із Rolex SA.','Non-commercial portfolio concept. This project is independent of Rolex SA.'],
+ explore:['Подробнее о модели','Докладніше про модель','Explore the watch'],
+ rotate:['Вращайте часы','Обертайте годинник','Drag to rotate'],
+ back:['Вернуться наверх к выбору','Повернутися до вибору','Back to the collection'],
+ prev:['Предыдущая модель','Попередня модель','Previous watch'],
+ next:['Следующая модель','Наступна модель','Next watch'],
+ full:['На весь экран','На весь екран','Enter fullscreen'],
+ exit:['Выйти из полноэкранного режима','Вийти з повноекранного режиму','Exit fullscreen'],
+ lang:['Язык','Мова','Language'],
+ models:['Коллекция','Колекція','Collection'],
+ sections:['Разделы','Розділи','Sections'],
+ spin:['Повернуть на 360°','Обернути на 360°','Spin 360°'],
+ steel:['Сталь Oystersteel','Сталь Oystersteel','Oystersteel'],
+ gold:['Жёлтое золото','Жовте золото','Yellow gold'],
+ rolesor:['Белый Rolesor','Білий Rolesor','White Rolesor'],
+ mm:['мм','мм','mm']
+};
+const catalog=[
+ {name:'Submariner',ref:'126610LV',mm:41,metal:'steel',calibre:'3235',base:0,theme:'#031712',tint:0x8effd9},
+ {name:'Daytona',ref:'126518LN',mm:40,metal:'gold',calibre:'4131',base:1,theme:'#151310',tint:0xffd083},
+ {name:'Datejust',ref:'126334',mm:41,metal:'rolesor',calibre:'3235',base:2,theme:'#08162e',tint:0x8bbdff},
+ {name:'GMT-Master II',ref:'126710BLRO',mm:40,metal:'steel',calibre:'3285',base:0,theme:'#1b0e20',tint:0xffa8ae},
+ {name:'Explorer',ref:'224270',mm:40,metal:'steel',calibre:'3230',base:2,theme:'#0c1013',tint:0xb6deff}
+];
+const names=catalog.map(item=>item.name);
+let model=0,lang=0;
+const chapters = [
+  // Submariner Date · 126610LV
+  [
+    {
+      title: ['Корпус Oyster', 'Корпус Oyster', 'Oyster case'],
+      body: [
+        'Среднюю часть корпуса вытачивают из цельного блока стали Oystersteel марки 904L. Три зоны уплотнения защищают заводную головку Triplock от воды.',
+        'Середню частину корпусу виточують із суцільного блока сталі Oystersteel марки 904L. Три зони ущільнення захищають заводну головку Triplock від води.',
+        'The middle case is machined from a solid block of 904L-grade Oystersteel. Three sealed zones keep water out of the Triplock winding crown.'
+      ],
+      stats: [
+        { value: ['41 мм', '41 мм', '41 mm'], label: ['Диаметр', 'Діаметр', 'Diameter'] },
+        { value: ['300 м', '300 м', '300 m'], label: ['Водозащита', 'Водозахист', 'Water resistance'] }
+      ]
+    },
+    {
+      title: ['Безель и стекло', 'Безель і скло', 'Bezel and crystal'],
+      body: [
+        'Шкала на зелёной керамике Cerachrom помогает следить за временем погружения. На устойчивом к царапинам сапфировом стекле линза «Циклоп» увеличивает дату.',
+        'Шкала на зеленій кераміці Cerachrom дає змогу стежити за часом занурення. На стійкому до подряпин сапфіровому склі лінза «Циклоп» збільшує дату.',
+        'The green Cerachrom insert tracks elapsed dive time. A Cyclops lens on the scratch-resistant sapphire crystal magnifies the date.'
+      ],
+      stats: [
+        { value: ['60 мин', '60 хв', '60 min'], label: ['Шкала безеля', 'Шкала безеля', 'Bezel scale'] },
+        { value: ['Платина', 'Платина', 'Platinum'], label: ['Покрытие делений', 'Покриття поділок', 'Graduation coating'] }
+      ]
+    },
+    {
+      title: ['Циферблат', 'Циферблат', 'Black dial'],
+      body: [
+        'На чёрном циферблате мастера вручную закрепляют часовые метки. В темноте состав Chromalight подсвечивает метки и широкие стрелки голубым светом.',
+        'На чорному циферблаті майстри вручну закріплюють годинні мітки. У темряві завдяки покриттю Chromalight мітки й широкі стрілки світяться блакитним.',
+        'Watchmakers set each hour marker on the black dial by hand. In the dark, Chromalight gives the markers and broad hands a lasting blue glow.'
+      ],
+      stats: [
+        { value: ['3', '3', '3'], label: ['Формы меток', 'Форми міток', 'Marker shapes'] },
+        { value: ['Голубое', 'Блакитне', 'Blue'], label: ['Свечение', 'Світіння', 'Luminescence'] }
+      ]
+    },
+    {
+      title: ['Калибр 3235', 'Калібр 3235', 'Calibre 3235'],
+      body: [
+        'Ротор Perpetual заводит пружину при вращении в обе стороны. В полночь механизм мгновенно переводит дату в окошке у отметки «3 часа».',
+        'Ротор Perpetual заводить пружину, обертаючись в обидва боки. Опівночі механізм миттєво змінює дату у віконці біля позначки «3 години».',
+        'The Perpetual rotor winds the mainspring as it turns in either direction. At midnight, the date changes instantly in the window at 3 o’clock.'
+      ],
+      stats: [
+        { value: ['≈ 70 ч', '≈ 70 год', '≈ 70 h'], label: ['Запас хода', 'Запас ходу', 'Power reserve'] },
+        { value: ['−2/+2 с', '−2/+2 с', '−2/+2 s'], label: ['Точность в сутки', 'Точність за добу', 'Daily precision'] }
+      ]
+    },
+    {
+      title: ['Браслет Oyster', 'Браслет Oyster', 'Oyster bracelet'],
+      body: [
+        'Застёжка Oysterlock защищает браслет от случайного раскрытия. Система Glidelock позволяет без инструментов подогнать его поверх гидрокостюма.',
+        'Застібка Oysterlock захищає браслет від випадкового розстібання. Система Glidelock дає змогу без інструментів підігнати його поверх гідрокостюма.',
+        'The Oysterlock safety clasp keeps the bracelet from opening by accident. Glidelock lets you adjust the fit over a wetsuit without tools.'
+      ],
+      stats: [
+        { value: ['2 мм', '2 мм', '2 mm'], label: ['Шаг регулировки', 'Крок регулювання', 'Adjustment step'] },
+        { value: ['≈ 20 мм', '≈ 20 мм', '≈ 20 mm'], label: ['Удлинение', 'Подовження', 'Extension'] }
+      ]
+    }
+  ],
+  // Cosmograph Daytona · 126518LN
+  [
+    {
+      title: ['Корпус Oyster', 'Корпус Oyster', 'Oyster case'],
+      body: [
+        'Чёрный безель подчёркивает блеск корпуса из жёлтого золота 750-й пробы. Заводная головка Triplock и обе кнопки хронографа завинчиваются для защиты от воды.',
+        'Чорний безель підкреслює блиск корпусу з жовтого золота 750-ї проби. Заводна головка Triplock і обидві кнопки хронографа загвинчуються для захисту від води.',
+        'The case pairs 18 ct yellow gold with black ceramic. The Triplock winding crown and both chronograph pushers screw down to keep water out.'
+      ],
+      stats: [
+        { value: ['40 мм', '40 мм', '40 mm'], label: ['Диаметр', 'Діаметр', 'Diameter'] },
+        { value: ['100 м', '100 м', '100 m'], label: ['Водозащита', 'Водозахист', 'Water resistance'] }
+      ]
+    },
+    {
+      title: ['Безель и стекло', 'Безель і скло', 'Bezel and crystal'],
+      body: [
+        'Тахиметр на чёрном керамическом безеле Cerachrom показывает среднюю скорость на мерном отрезке пути. Сапфировое стекло устойчиво к царапинам.',
+        'Тахіметр на чорному керамічному безелі Cerachrom показує середню швидкість на відрізку шляху відомої довжини. Сапфірове скло стійке до подряпин.',
+        'The tachymeter on the black ceramic Cerachrom bezel shows average speed over a measured distance. The sapphire crystal resists scratches.'
+      ],
+      stats: [
+        { value: ['400 км/ч', '400 км/год', '400 km/h'], label: ['Предел шкалы', 'Межа шкали', 'Scale limit'] },
+        { value: ['1 км', '1 км', '1 km'], label: ['Отрезок пути', 'Відрізок шляху', 'Measured distance'] }
+      ]
+    },
+    {
+      title: ['Циферблат', 'Циферблат', 'Golden dial'],
+      body: [
+        'Чёрные кольца выделяют три счётчика на золотистом циферблате. Стрелки и накладные метки из золота 750-й пробы светятся в темноте благодаря Chromalight.',
+        'Чорні кільця виділяють три лічильники на золотистому циферблаті. Стрілки й накладні мітки із золота 750-ї проби світяться в темряві завдяки Chromalight.',
+        'Black rings frame three counters on the golden dial. Chromalight gives the hands and applied 18 ct gold hour markers a blue glow in low light.'
+      ],
+      stats: [
+        { value: ['30 мин', '30 хв', '30 min'], label: ['Счётчик справа', 'Лічильник праворуч', 'Right counter'] },
+        { value: ['12 ч', '12 год', '12 h'], label: ['Счётчик слева', 'Лічильник ліворуч', 'Left counter'] }
+      ]
+    },
+    {
+      title: ['Калибр 4131', 'Калібр 4131', 'Calibre 4131'],
+      body: [
+        'Ротор Perpetual превращает движения запястья в энергию для завода пружины. Колонное колесо управляет запуском, остановкой и сбросом хронографа.',
+        'Ротор Perpetual перетворює рухи зап’ястка на енергію для заведення пружини. Колонне колесо керує запуском, зупинкою та скиданням показів хронографа.',
+        'The Perpetual rotor uses the motion of your wrist to wind the mainspring. A column wheel coordinates the start, stop and reset functions of the chronograph.'
+      ],
+      stats: [
+        { value: ['≈ 72 ч', '≈ 72 год', '≈ 72 h'], label: ['Запас хода', 'Запас ходу', 'Power reserve'] },
+        { value: ['−2/+2 с', '−2/+2 с', '−2/+2 s'], label: ['Точность в сутки', 'Точність за добу', 'Daily precision'] }
+      ]
+    },
+    {
+      title: ['Браслет Oysterflex', 'Браслет Oysterflex', 'Oysterflex bracelet'],
+      body: [
+        'Под чёрным эластомером скрыты две гибкие металлические пластины. Система Glidelock в застёжке Oysterlock позволяет точно отрегулировать длину браслета.',
+        'Під чорним еластомером приховані дві гнучкі металеві пластини. Система Glidelock у застібці Oysterlock дає змогу точно відрегулювати довжину браслета.',
+        'Black elastomer wraps two flexible metal blades. The Glidelock system inside the Oysterlock safety clasp lets you fine-tune the fit without tools.'
+      ],
+      stats: [
+        { value: ['2', '2', '2'], label: ['Пластины', 'Пластини', 'Metal blades'] },
+        { value: ['Glidelock', 'Glidelock', 'Glidelock'], label: ['Регулировка', 'Регулювання', 'Adjustment'] }
+      ]
+    }
+  ],
+  // Datejust 41 · 126334
+  [
+    {
+      title: ['Корпус Oyster', 'Корпус Oyster', 'Oyster case'],
+      body: [
+        'В исполнении White Rolesor стальной корпус Oystersteel сочетается с белым золотом. Заводную головку Twinlock защищают две зоны уплотнения.',
+        'У виконанні White Rolesor сталевий корпус Oystersteel поєднується з білим золотом. Заводну головку Twinlock захищають дві зони ущільнення.',
+        'White Rolesor pairs an Oystersteel middle case with white gold. Two sealed zones protect the screw-down Twinlock winding crown from water.'
+      ],
+      stats: [
+        { value: ['41 мм', '41 мм', '41 mm'], label: ['Диаметр', 'Діаметр', 'Diameter'] },
+        { value: ['100 м', '100 м', '100 m'], label: ['Водозащита', 'Водозахист', 'Water resistance'] }
+      ]
+    },
+    {
+      title: ['Безель и стекло', 'Безель і скло', 'Bezel and crystal'],
+      body: [
+        'Грани рифлёного безеля из белого золота поочерёдно ловят свет при повороте запястья. На сапфировом стекле линза «Циклоп» увеличивает дату.',
+        'Грані рифленого безеля з білого золота по черзі відбивають світло з кожним рухом зап’ястка. На сапфіровому склі лінза «Циклоп» збільшує дату.',
+        'Each flute on the white gold bezel catches the light as your wrist turns. A Cyclops lens on the scratch-resistant sapphire crystal magnifies the date.'
+      ],
+      stats: [
+        { value: ['750', '750', '18 ct'], label: ['Проба золота', 'Проба золота', 'Gold purity'] },
+        { value: ['2,5×', '2,5×', '2.5×'], label: ['Увеличение даты', 'Збільшення дати', 'Date magnification'] }
+      ]
+    },
+    {
+      title: ['Циферблат', 'Циферблат', 'Blue dial'],
+      body: [
+        'Тонкие штрихи расходятся от центра синего циферблата и создают подвижный блик. В темноте на стрелках и метках видно голубое свечение Chromalight.',
+        'Тонкі штрихи розходяться від центра синього циферблата й створюють рухомий відблиск. У темряві на стрілках і мітках видно блакитне світіння Chromalight.',
+        'Fine lines radiate from the centre of the blue dial, shifting the highlight as your wrist moves. In the dark, the hands and markers glow blue with Chromalight.'
+      ],
+      stats: [
+        { value: ['Синий', 'Синій', 'Blue'], label: ['Цвет циферблата', 'Колір циферблата', 'Dial colour'] },
+        { value: ['3', '3', '3'], label: ['Стрелки', 'Стрілки', 'Hands'] }
+      ]
+    },
+    {
+      title: ['Калибр 3235', 'Калібр 3235', 'Calibre 3235'],
+      body: [
+        'Ротор Perpetual использует движения запястья для автоматического завода пружины. Вытянутая заводная головка останавливает секундную стрелку для точной установки времени.',
+        'Ротор Perpetual використовує рухи зап’ястка для автоматичного заведення пружини. Щоб точно встановити час, можна зупинити секундну стрілку, витягнувши заводну головку.',
+        'The Perpetual rotor winds the mainspring as your wrist moves. Pulling the crown out to the time-setting position stops the seconds hand for precise adjustment.'
+      ],
+      stats: [
+        { value: ['≈ 70 ч', '≈ 70 год', '≈ 70 h'], label: ['Запас хода', 'Запас ходу', 'Power reserve'] },
+        { value: ['−2/+2 с', '−2/+2 с', '−2/+2 s'], label: ['Точность в сутки', 'Точність за добу', 'Daily precision'] }
+      ]
+    },
+    {
+      title: ['Браслет Jubilee', 'Браслет Jubilee', 'Jubilee bracelet'],
+      body: [
+        'Пять рядов стальных звеньев Jubilee мягко огибают запястье. В складной застёжке Oysterclasp скрыто звено Easylink, которое удлиняет браслет одним движением.',
+        'П’ять рядів сталевих ланок Jubilee плавно огинають зап’ясток. У складаній застібці Oysterclasp прихована ланка Easylink, що подовжує браслет одним рухом.',
+        'Five rows of steel links let the Jubilee bracelet follow the curve of your wrist. An Easylink extension folds neatly inside the Oysterclasp.'
+      ],
+      stats: [
+        { value: ['5', '5', '5'], label: ['Рядов звеньев', 'Рядів ланок', 'Rows of links'] },
+        { value: ['5 мм', '5 мм', '5 mm'], label: ['Удлинение', 'Подовження', 'Extension'] }
+      ]
+    }
+  ],
+  // GMT-Master II · 126710BLRO
+  [
+    {"title": ["Корпус Oyster", "Корпус Oyster", "Oyster case"], "body": ["Два выступа стального корпуса Oystersteel прикрывают заводную головку от ударов. Внутри неё три зоны уплотнения Triplock защищают механизм от воды.", "Два виступи сталевого корпусу Oystersteel захищають заводну головку від ударів. Три зони ущільнення Triplock усередині неї оберігають механізм від води.", "Two guards sculpted from the Oystersteel case shield the winding crown from knocks. The Triplock crown has three sealed zones to keep water out."], "stats": [{"value": ["40 мм", "40 мм", "40 mm"], "label": ["Диаметр", "Діаметр", "Diameter"]}, {"value": ["100 м", "100 м", "100 m"], "label": ["Водозащита", "Водозахист", "Water resistance"]}]},
+    {"title": ["Безель и стекло", "Безель і скло", "Bezel and crystal"], "body": ["На керамической вставке Cerachrom красная половина шкалы отмечает день, а синяя — ночь. Линза «Циклоп» на сапфировом стекле увеличивает дату.", "На керамічній вставці Cerachrom червона половина шкали позначає день, а синя — ніч. Лінза «Циклоп» на сапфіровому склі збільшує дату.", "The red half of the Cerachrom insert marks daytime hours and the blue half marks night. A Cyclops lens on the sapphire crystal magnifies the date."], "stats": [{"value": ["24 ч", "24 год", "24 h"], "label": ["Шкала безеля", "Шкала безеля", "Bezel scale"]}, {"value": ["1 ч", "1 год", "1 h"], "label": ["Шаг поворота", "Крок повороту", "Rotation step"]}]},
+    {"title": ["Циферблат", "Циферблат", "Black dial"], "body": ["Красная стрелка с треугольным наконечником показывает домашнее время по шкале безеля. В темноте метки на чёрном фоне светятся голубым благодаря Chromalight.", "Червона стрілка з трикутним вістрям показує домашній час за шкалою безеля. У темряві мітки на чорному тлі світяться блакитним завдяки Chromalight.", "The red arrow points to home time on the bezel scale. At night, Chromalight gives the hour markers a blue glow against the black dial."], "stats": [{"value": ["4", "4", "4"], "label": ["Стрелки", "Стрілки", "Hands"]}, {"value": ["2", "2", "2"], "label": ["Часовых пояса", "Часові пояси", "Time zones"]}]},
+    {"title": ["Калибр 3285", "Калібр 3285", "Calibre 3285"], "body": ["Часовую стрелку можно переводить с шагом в час, не сбивая ход минутной и секундной стрелок. За автоподзавод отвечает ротор Perpetual.", "Годинну стрілку можна переводити з кроком в одну годину, не збиваючи ходу хвилинної та секундної стрілок. За автопідзавод відповідає ротор Perpetual.", "The local hour hand jumps forwards or back in one-hour steps while the minute and seconds hands keep moving. The Perpetual rotor winds the mainspring."], "stats": [{"value": ["≈ 70 ч", "≈ 70 год", "≈ 70 h"], "label": ["Запас хода", "Запас ходу", "Power reserve"]}, {"value": ["−2/+2 с", "−2/+2 с", "−2/+2 s"], "label": ["Точность в сутки", "Точність за добу", "Daily precision"]}]},
+    {"title": ["Браслет Jubilee", "Браслет Jubilee", "Jubilee bracelet"], "body": ["Три ряда полированных звеньев проходят между матовыми краями браслета. В застёжке Oysterlock скрыто звено Easylink для быстрой регулировки длины.", "Три ряди полірованих ланок проходять між матовими краями браслета. У застібці Oysterlock прихована ланка Easylink для швидкого регулювання довжини.", "Three rows of polished links run between the satin-finished outer links. An Easylink extension inside the Oysterlock clasp lets you adjust the fit."], "stats": [{"value": ["5", "5", "5"], "label": ["Рядов звеньев", "Рядів ланок", "Rows of links"]}, {"value": ["5 мм", "5 мм", "5 mm"], "label": ["Удлинение", "Подовження", "Extension"]}]}
+  ],
+  // Explorer 40 · 224270
+  [
+    {"title": ["Корпус Oyster", "Корпус Oyster", "Oyster case"], "body": ["Из цельного блока стали Oystersteel вытачивают корпус с плавно изогнутыми ушками. Две зоны уплотнения Twinlock защищают заводную головку от воды.", "Із суцільного блока сталі Oystersteel виточують корпус із плавно вигнутими вушками. Дві зони ущільнення Twinlock захищають заводну головку від води.", "The middle case and its gently curved lugs are machined from one block of Oystersteel. Two sealed zones protect the Twinlock winding crown from water."], "stats": [{"value": ["40 мм", "40 мм", "40 mm"], "label": ["Диаметр", "Діаметр", "Diameter"]}, {"value": ["100 м", "100 м", "100 m"], "label": ["Водозащита", "Водозахист", "Water resistance"]}]},
+    {"title": ["Безель и стекло", "Безель і скло", "Bezel and crystal"], "body": ["Гладкий стальной безель обводит циферблат тонкой полосой света. Под устойчивым к царапинам сапфировым стеклом хорошо видна каждая минутная отметка.", "Гладкий сталевий безель обрамляє циферблат тонкою смугою світла. Під стійким до подряпин сапфіровим склом добре видно кожну хвилинну поділку.", "The smooth steel bezel catches a fine ring of light around the dial. Each minute mark is clearly visible through the scratch-resistant sapphire crystal."], "stats": [{"value": ["Сталь", "Сталь", "Steel"], "label": ["Безель", "Безель", "Bezel"]}, {"value": ["Сапфир", "Сапфір", "Sapphire"], "label": ["Стекло", "Скло", "Crystal"]}]},
+    {"title": ["Циферблат", "Циферблат", "Black dial"], "body": ["На чёрном циферблате треугольник на 12 часах дополняет ряд крупных цифр 3, 6 и 9. В темноте метки и стрелки светятся голубым благодаря Chromalight.", "На чорному циферблаті трикутник на 12 годині доповнює ряд великих цифр 3, 6 і 9. У темряві мітки й стрілки світяться блакитним завдяки Chromalight.", "Bold numerals at 3, 6 and 9 balance the triangle at 12 o’clock. In the dark, Chromalight illuminates the numerals, markers and hands in blue."], "stats": [{"value": ["3 · 6 · 9", "3 · 6 · 9", "3 · 6 · 9"], "label": ["Часовые метки", "Годинні мітки", "Hour markers"]}, {"value": ["Голубое", "Блакитне", "Blue"], "label": ["Свечение", "Світіння", "Luminescence"]}]},
+    {"title": ["Калибр 3230", "Калібр 3230", "Calibre 3230"], "body": ["Амортизаторы Paraflex защищают ось баланса от ударов. Ротор Perpetual заводит пружину при вращении в любом направлении.", "Амортизатори Paraflex захищають вісь балансу від ударів. Ротор Perpetual заводить пружину, обертаючись у будь-якому напрямку.", "Paraflex shock absorbers protect the balance staff from impacts. The Perpetual rotor winds the mainspring as it turns in either direction."], "stats": [{"value": ["≈ 70 ч", "≈ 70 год", "≈ 70 h"], "label": ["Запас хода", "Запас ходу", "Power reserve"]}, {"value": ["−2/+2 с", "−2/+2 с", "−2/+2 s"], "label": ["Точность в сутки", "Точність за добу", "Daily precision"]}]},
+    {"title": ["Браслет Oyster", "Браслет Oyster", "Oyster bracelet"], "body": ["Предохранитель на застёжке Oysterlock защищает стальной браслет от случайного раскрытия. Звено Easylink позволяет удлинить его без инструментов.", "Запобіжник на застібці Oysterlock захищає сталевий браслет від випадкового розстібання. Ланка Easylink дає змогу подовжити його без інструментів.", "A safety catch on the Oysterlock clasp keeps the steel bracelet from opening by accident. Unfolding the Easylink adds length without tools."], "stats": [{"value": ["3", "3", "3"], "label": ["Рядов звеньев", "Рядів ланок", "Rows of links"]}, {"value": ["5 мм", "5 мм", "5 mm"], "label": ["Удлинение", "Подовження", "Extension"]}]}
+  ]
+];
+// Световая среда и шкала за часами
+function canvas(w,h=w){const a=document.createElement('canvas');a.width=w;a.height=h;return a}
+function gradient(g,colors){colors.forEach((c,k)=>g.addColorStop(k/(colors.length-1),c));return g}
+function disk(c,r,fill,x=0,y=0){c.beginPath();c.arc(x,y,r,0,TAU);c.fillStyle=fill;c.fill()}
+function polygon(c,fill,...points){c.beginPath();for(let n=0;n<points.length;n+=2)c.lineTo(points[n],points[n+1]);c.closePath();c.fillStyle=fill;c.fill()}
+function stroke(c,color,w,...p){c.beginPath();for(let j=0;j<p.length;j+=2)c.lineTo(p[j],p[j+1]);c.strokeStyle=color;c.lineWidth=w;c.stroke()}
+function label(c,txt,x,y,size,color='#fff',face='600',family='Arial'){
+ c.textAlign='center';c.textBaseline='middle';c.fillStyle=color;c.font=face+' '+size+'px '+family;c.fillText(txt,x,y)
+}
+function coronet(c,x,y,size,col){
+ c.save();c.translate(x,y);c.scale(size/60,size/60);
+ polygon(c,col,-27,-11,-12,5,-15,-17,-5,4,0,-18,5,4,15,-17,12,5,27,-11,17,14,0,17,-17,14);
+ for(let k=-2;k<=2;k++)disk(c,2.9,col,k===0?0:Math.sign(k)*(k*k===1?15:27),k===0?-18:k*k===1?-17:-11);
+ c.beginPath();c.ellipse(0,12,11,2.4,0,0,TAU);c.fillStyle='#0009';c.fill();c.restore()
+}
+function backdrop(){
+ const noise=canvas(180),n=noise.getContext('2d'),d=n.createImageData(180,180);
+ let seed=61;const random=()=>((seed=Math.imul(16807,seed)>>>0)/4294967296);
+ for(let i=0;i<d.data.length;i+=4){d.data[i]=d.data[i+1]=d.data[i+2]=255*random();d.data[i+3]=105}
+ n.putImageData(d,0,0);$('#grain').style.backgroundImage='url('+noise.toDataURL()+')';
+ const sky=$('#sky');sky.width=1920;sky.height=1200;
+ const s=sky.getContext('2d'),a=canvas(960,600),t=a.getContext('2d'),pixels=t.createImageData(960,600);
+ const noise1=Array.from({length:1024},random);
+ function v(x){const i=Math.floor(x),f=x-i;return noise1[i&1023]+(noise1[(i+1)&1023]-noise1[i&1023])*f*f*(3-2*f)}
+ for(let j=0;j<600;j++)for(let k=0;k<960;k++){
+   const u=k/960,y=j/600,w=(u-.77)/(y+1.07),f=35*w+210;
+   const beam=.36*v(f)+.34*v(2*f)+.21*v(4*f)+.09*v(16*f);
+   const cloudy=v(15*u+v(17*y))*v(y*10+v(17*u));
+   const shade=Math.pow(beam,2.2)*Math.exp(-9*(w+.29)**2-4.2*y)+cloudy*.046;
+   const m=4*(j*960+k);pixels.data[m]=shade*115;pixels.data[m+1]=shade*176;pixels.data[m+2]=shade*159;pixels.data[m+3]=255
+ }
+ t.putImageData(pixels,0,0);s.drawImage(a,0,0,1920,1200);
+ for(let j=0;j<1100;j++){
+   const x=random()*1920,y=random()*940,r=random()**4*1.8+.3;
+   s.globalAlpha=(.08+random()**5*.65)*(1-y/1200);
+   if(r>1.65)disk(s,5*r,gradient(s.createRadialGradient(x,y,0,x,y,5*r),['#acffeeb0','#adfff911','#ffffff00']),x,y);
+   disk(s,r,'#cdffed',x,y)
+ }
+ const c=$('#clockring').getContext('2d');c.translate(750,750);
+ for(let k=0;k<180;k++){
+   const b=k%15===0,m=k%3===0;
+   stroke(c,b?'#eefdf8af':m?'#e0fff56b':'#dffff43a',b?2.6:1.65,0,-727,0,b?-691:m?-704:-716);
+   if(k%45===0){polygon(c,'#dffef3',-5,-729,0,-740,5,-729,0,-718)}
+   c.rotate(TAU/180)
+ }
+ c.beginPath();c.arc(0,0,676,0,TAU);c.strokeStyle='#ddfff523';c.lineWidth=1.4;c.stroke()
+}
+backdrop();
+// Холсты материалов сделаны в локальных координатах циферблата
+const textures=[];
+function dialArt(i){
+ if(textures[i])return textures[i];
+ const sub=i===0,day=i===1,blue=i===2,gmt=i===3,explorer=i===4;
+ const diver=sub||gmt,sport=diver||explorer;
+ const dial=canvas(1280),rim=canvas(1536);
+ const c=dial.getContext('2d'),r=rim.getContext('2d');
+ c.translate(640,640);r.translate(768,768);
+ const ink=day?'#1e1206':'#f5f7f6',white='#f1f3e9';
+ const silver=['#515457','#fff','#86898b','#e6e6e7','#777b80','#f7f7f7','#6c7075'];
+ const gold=['#7c4b25','#fff3b3','#ca883d','#f4cd82','#c4965b','#f7e6af','#876025'];
+ const sweep=(c,colors)=>gradient(c.createConicGradient(-1.59,0,0),colors);
+ const metal=sweep(c,day?gold:silver);
+ disk(c,640,sport?gradient(c.createLinearGradient(-450,-620,370,600),['#282c2d','#0a0b0c','#050607','#202124']):sweep(c,day?['#bf8d44','#f7df9a','#ae7432','#fbdf97','#b57f3e','#ffe7ad','#bf8d44']:['#061c39','#31669c','#0a264e','#0e3462','#5d92cc','#092864','#185698','#061c39']));
+ if(!sport){
+   for(let n=0;n<1250;n++){c.rotate(TAU/1250);stroke(c,n%2?'#0000001b':'#ffffff20',1,0,0,0,636)}
+ }
+ disk(c,640,gradient(c.createRadialGradient(0,0,520,0,0,641),['#0000','#0001','#000a']));
+ for(let n=0;n<(day?240:60);n++){
+   c.save();c.rotate(n*TAU/(day?240:60));
+   const big=n%(day?20:5)===0;
+   stroke(c,ink,big?7:3,0,-626,0,big?-579:day&&n%4?-614:-597);
+   if(blue&&!big&&n%5===1)label(c,String(n-1||60).padStart(2,'0'),-51,-593,22);
+   c.restore();
+ }
+ if(day){
+   for(const [x,y,max,offset] of [[-330,-51,12,.55],[330,-51,30,-1.3],[0,310,60,2.25]]){
+     c.save();c.translate(x,y);
+     disk(c,171,'#705531');disk(c,166,'#141210');disk(c,118,'#e7c77d');
+     for(let n=0;n<25;n++){c.beginPath();c.arc(0,0,3+n*4.55,0,TAU);c.strokeStyle='#75512871';c.lineWidth=1.8;c.stroke()}
+     for(let n=0;n<30;n++){
+      const large=n%5===0;stroke(c,'#fff',large?3:1.6,0,-163,0,large?-154:-149);
+      if(large)label(c,n?n*max/30:max,0,-134,24);
+      c.rotate(TAU/30)
+     }
+     c.rotate(offset);polygon(c,'#2c2116',-10,42,-6,-90,0,-137,6,-90,10,42);disk(c,14,'#875927');disk(c,7,'#ffeba8');c.restore()
+   }
+   label(c,'D A Y T O N A',0,111,28,'#a02517','bold');
+ }
+ if(sport)coronet(c,0,-293,107,white);
+ else coronet(c,0,-482,174,day?'#75411c':metal);
+ const off=explorer?-216:sport?-191:day?-342:-317;
+ label(c,'ROLEX',0,off,sport?79:70,ink,'bold','Georgia,serif');
+ label(c,day||explorer?'OYSTER PERPETUAL':'OYSTER PERPETUAL DATE',0,off+55,sport?32:28,ink);
+ if(day){label(c,'SUPERLATIVE CHRONOMETER',0,off+92,26,ink);label(c,'OFFICIALLY CERTIFIED',0,off+124,26,ink);label(c,'COSMOGRAPH',0,off+159,25,ink)}
+ if(blue)label(c,'DATEJUST',0,-215,36,ink);
+ if(sub){label(c,'SUBMARINER',0,179,43);label(c,'1000ft = 300m',0,231,38)}
+ if(gmt)label(c,'GMT-MASTER II',0,213,44,ink);
+ if(explorer)label(c,'EXPLORER',0,-115,33,ink);
+ if(!day){
+  label(c,'SUPERLATIVE CHRONOMETER',0,blue?237:276,28,ink);
+  label(c,'OFFICIALLY CERTIFIED',0,blue?276:313,28,ink);
+ }
+ if(!day&&!explorer){
+  c.fillStyle='#050505';c.fillRect(299,-82,235,164);c.fillStyle='#f6f5f2';c.fillRect(309,-72,215,144);
+  label(c,'28',416,10,124,'#131316',500)
+ }
+ label(c,'SWISS        MADE',0,602,21,ink);coronet(c,0,601,24,ink);
+ // Рельефные индексы получают дополнительную подложку и мягкую тень на лаке.
+ for(let n=0;n<12;n++){
+  if((!sport&&!n)||(!day&&n===3)||(explorer&&n>0&&n%3===0))continue;
+  c.save();c.rotate(n*TAU/12);c.shadowColor='#000';c.shadowOffsetY=5;c.shadowBlur=10;
+  const idx=(m,inset)=>{
+    if(sport&&n===0)polygon(c,m,-83+inset,-565+inset,83-inset,-565+inset,0,-363-2*inset);
+    else if(diver&&n%3)disk(c,59-inset,m,0,-510);
+    else{c.fillStyle=m;const w=diver?37:day?26:32,b=diver?380:day?495:397;c.fillRect(-w+inset,-568+inset,2*(w-inset),568-b-2*inset)}
+  };
+  idx(metal,0);c.shadowColor='transparent';idx(white,9);c.restore()
+ }
+ disk(r,768,sweep(r,day?gold:silver));disk(r,747,sweep(r,sub?['#073414','#137134','#164b26','#23843b','#073719','#1a612e','#073414']:day?['#101013','#383838','#050505','#181818','#040404','#101013']:silver));
+ if(gmt){
+  // Вверху ночная синяя половина, внизу красная дневная. Один оборот равен 24 часам.
+  const dayNight=r.createLinearGradient(0,-748,0,748);
+  for(const [t,color] of [[0,'#324f92'],[.22,'#152e6b'],[.499,'#112451'],[.5,'#81122c'],[.79,'#bf2440'],[1,'#87152a']])dayNight.addColorStop(t,color);
+  disk(r,748,dayNight);
+  r.save();r.shadowColor='#000a';r.shadowOffsetY=4;r.shadowBlur=4;
+  for(let n=0;n<24;n++){
+    if(n===0)polygon(r,'#f4f2ef',-59,-720,59,-720,0,-614);
+    else if(n%2)disk(r,17,'#f7f6f3',0,-670);
+    else label(r,n,0,-672,105,'#f4f2ef',600);
+    r.rotate(TAU/24)
+  }
+  r.restore()
+ }
+ if(blue){for(let j=0;j<96;j++){polygon(r,'#ffffffae',-19,-753,1,-753,0,-625);polygon(r,'#0008',1,-753,21,-753,0,-625);r.rotate(TAU/96)}}
+ if(sub){
+  r.shadowColor='#000c';r.shadowOffsetY=4;r.shadowBlur=5;
+  for(let j=0;j<60;j++){
+   if(j===0){polygon(r,'#e6e7e2',-68,-722,68,-722,0,-606);disk(r,40,'#7c8384',0,-686);disk(r,33,white,0,-686)}
+   else if(j%10===0)label(r,j,0,-673,103,'#e9eae5',500);
+   else if(j%5===0||j<15)stroke(r,'#ededed',j%5===0?31:15,0,-717,0,j%5===0?-626:-675);
+   r.rotate(TAU/60)
+  }
+ }
+ if(day){
+   for(let j=0;j<120;j++){stroke(r,'#fbeabf',j%5?2:6,0,-645,0,j%5?-655:-667);r.rotate(TAU/120)}
+   for(const [p,value] of [[0,60],[5,'UNITS PER HOUR'],[9,400],[12,300],[15,240],[18,200],[20,180],[22.5,160],[25.7,140],[27.7,130],[30,120],[32.7,110],[36,100],[40,90],[45,80],[48,75],[51.43,70],[55.38,65]]){
+    r.save();r.rotate(TAU*p/60);label(r,value,0,-697,p===5?29:55,'#fbeabf');r.restore()
+   }
+ }
+ disk(r,diver?592:635,sweep(r,day?gold:silver));
+ return textures[i]={dial,rim}
+}
+// Мгновенная заставка, которая остаётся интерактивной и без WebGL.
+function drawPoster(i){
+ const c=$('#poster').getContext('2d'),{dial,rim}=dialArt(i),day=i===1;
+ c.setTransform(1,0,0,1,470,800);c.clearRect(-470,-800,940,1600);
+ const metals=day?['#75542e','#dc9848','#fff1be','#db9953','#8c551f']:['#555963','#babcc0','#fafbff','#a3a8ac','#454954'];
+ for(const dir of [-1,1]){
+  c.save();c.scale(1,dir);
+  for(let k=0;k<6;k++){
+   const y=285+92*k,w=226-11*k;
+   for(const pos of [-1,1,0]){
+    const b=pos?y:y-40;
+    c.fillStyle=day?'#131314':gradient(c.createLinearGradient(0,b,0,b+92),metals);
+    c.beginPath();c.roundRect(pos===0?-w/2:pos>0?w/2:-w,b,pos?w/2:w,92,7);c.fill();c.strokeStyle='#0009';c.lineWidth=3;c.stroke()
+   }
+  }
+  for(const dir of [-1,1]){
+    c.save();c.scale(dir,1);polygon(c,gradient(c.createLinearGradient(150,330,335,420),metals),202,111,385,110,265,459,202,451);c.restore()
+  }
+  c.restore()
+ }
+ c.fillStyle=gradient(c.createLinearGradient(0,-76,0,76),metals);c.fillRect(353,-73,96,146);
+ c.drawImage(rim,-403,-403,806,806);const size=i===0||i===3?299:i===4?338:324;
+ c.drawImage(dial,-size,-size,2*size,2*size);
+ if(i===3){
+   c.save();c.rotate(-1.79);stroke(c,'#ed2231',10,0,6,0,-238);
+   polygon(c,'#f03035',0,-280,-29,-217,29,-217);polygon(c,'#f5f7f5',0,-265,-18,-224,18,-224);c.restore()
+ }
+ if(i===4){
+   for(const [n,x,y] of [[3,248,0],[6,0,246],[9,-248,0]])label(c,n,x,y,124,'#f5f7f5',700)
+ }
+ for(const [ang,len] of [[-.97,166],[1.06,261],[2.95,279]]){
+  c.save();c.rotate(ang);c.shadowColor='#000';c.shadowBlur=6;
+  stroke(c,'#e0e0db',len===279?4:19,0,12,0,-len);
+  if(len===166&&(i===0||i===3||i===4)){disk(c,29,'#ccc',0,-118);disk(c,24,'#fff',0,-118)}
+  c.restore()
+ }
+ disk(c,13,'#e5e7e9')
+}
+drawPoster(0);
+const baseFiles=[
+ 'https://huggingface.co/datasets/allenai/objaverse/resolve/main/glbs/000-153/c3da71a695844157ace50f98ce873adf.glb',
+ 'https://cdn.jsdelivr.net/gh/mrdoob/three.js@r185/examples/models/gltf/rolex.glb',
+ 'https://cdn.jsdelivr.net/gh/shashanthnetha/open-heart-watch@a2cc3774c0d2e8693fbb4d209746597d3fda6a50/assets/datejust-original.glb'
+];
+const sources=catalog.map(item=>baseFiles[item.base]);
+const reduced=matchMedia('(prefers-reduced-motion:reduce)');
+const small=matchMedia('(max-width:950px) and (orientation:portrait)');
+let eng,gs,trigger,scrollJob,busy=false,queued=null,destination=0,poses=[],centers=[],heroY,heroSize,viewW,viewH,p=0;
+const flight={turn:0,shift:0,scale:1}, intro=$('#hero'),touch=$('#touch'),poster=$('#poster');
+const text=k=>tr[k][lang], pad=n=>String(n).padStart(2,'0');
+const setLabel=(o,txt)=>{o.setAttribute('aria-label',txt);o.title=txt};
+function cancelScroll(){scrollJob?.kill();scrollJob=null}
+function scrollToPart(idx){
+ const top=idx===0?0:centers[idx];
+ if(!Number.isFinite(top))return;
+ cancelScroll();
+ if(!gs||reduced.matches)window.scrollTo(0,top);
+ else {
+  const state={y:scrollY};
+  scrollJob=gs.to(state,{y:top,duration:clamp(.9+Math.abs(scrollY-top)/viewH*.24,.8,1.92),ease:'power3.inOut',onUpdate:()=>window.scrollTo(0,state.y),onComplete:()=>{scrollJob=null;if(idx===0)eng?.reset()}})
+ }
+}
+for(const k of ['wheel','touchstart','pointerdown'])addEventListener(k,cancelScroll,{passive:true});
+for(let j=0;j<5;j++){
+ const part=document.createElement('section');part.id='part-'+(j+1);part.className='chapter';
+ part.innerHTML='<div class="copy"><div class="chapter-no"></div><h2></h2><p></p><div class="stats"></div></div>';
+ $('#chapters').append(part);
+ const b=document.createElement('button');b.onclick=()=>scrollToPart(j+1);$('#chapNav').append(b)
+}
+$('.chapter:last-child .copy').insertAdjacentHTML('beforeend','<button class="pill" id="home"><span data-t="back"></span><svg width="17" height="18" viewBox="0 0 18 20" aria-hidden="true"><use href="#down"/></svg></button>');
+$('.chapter:nth-child(4) .copy').insertAdjacentHTML('beforeend','<div data-t="note" class="note"></div>');
+$('#credits').onclick=()=>$('#authors').showModal();
+$('#total').textContent=pad(catalog.length);
+for(const item of catalog){
+ const b=document.createElement('button');
+ setLabel(b,item.name);$('.line').append(b)
+}
+const parts=$$('.chapter'),links=$$('#chapNav button'),tracks=$$('.line button');
+function translate(){
+ root.lang=['ru','uk','en'][lang];document.title='Rolex — '+names[model]+' | N1ks';
+ $$('.langs button').forEach((b,k)=>b.setAttribute('aria-pressed',k===lang));
+ $$('[data-t]').forEach(el=>el.textContent=text(el.dataset.t));
+ for(const [sel,k] of Object.entries({'#prev':'prev','#next':'next','#rotate':'spin','.langs':'lang','.count':'models','#chapNav':'sections'}))setLabel($(sel),text(k));
+ setLabel($("[data-close]"),text("close"));
+ setLabel(touch,'Rolex '+names[model]+' '+catalog[model].ref+' · '+text('rotate'));
+ setLabel($('#fullscreen'),text(document.fullscreenElement?'exit':'full'));
+ $('#name').textContent=names[model];
+ $('.spec').innerHTML='Oyster <i></i> '+catalog[model].mm+' '+text('mm')+' <i></i> '+text(catalog[model].metal);
+ $('#current').textContent=pad(model+1);
+ tracks.forEach((b,k)=>b.setAttribute('aria-pressed',k===model));
+ parts.forEach((part,k)=>{
+  const spec=chapters[model][k];
+  part.querySelector('.chapter-no').textContent=names[model]+'     /     '+pad(k+1)+' — 05';
+  part.querySelector('h2').textContent=spec.title[lang];
+  part.querySelector('p').textContent=spec.body[lang];
+  part.querySelector('.stats').innerHTML=spec.stats.map(item=>'<div><strong>'+item.value[lang]+'</strong><span>'+item.label[lang]+'</span></div>').join('');
+  setLabel(links[k],spec.title[lang]);
+ });
+ measure()
+}
+function measure(){
+ viewW=innerWidth;viewH=innerHeight;
+ const h=intro.offsetHeight;heroY=touch.getBoundingClientRect().top+touch.offsetHeight/2;
+ heroSize=Math.min(h*(small.matches?(h<=715?.504:.522):viewH<=530?.54:.604),viewW*(small.matches?1.045:.826));
+ centers=[0,...parts.map(el=>el.getBoundingClientRect().top+scrollY)];
+ const gap=$('.caption').offsetTop-heroY;
+ heroSize=Math.min(heroSize,2*Math.max(90,gap-16));
+ const smallScreen=small.matches;
+ const X=smallScreen?.50:.735;
+ // x/y центра как доли экрана, размер, три угла и точка фокусировки
+ const chapterHeight=smallScreen?Math.min(h*.33,viewW*.77):Math.min(h*.69,viewW*.406);
+ const y1=smallScreen?h*.276:viewH*.5, d=chapterHeight;
+ const ch=(scale,x,y,z,fy=0,fz=0,fx=0)=>[viewW*X,y1,d*scale/4,x,y,z,fy,fz,fx];
+ poses=[
+  [viewW*.5,heroY,heroSize/8.2,.09,smallScreen?-.253:-.322,-.245,0,-1.40,0],
+  ch(.858,.42,-.92,-.48,0,-.48,.06),
+  ch(1.018,-.66,-.18,.32,.24,.26),
+  ch(.974,.03,-.03,.015,0,.29),
+  ch(.939,-.12,-3.16,-.215,0,-.8),
+  ch(.76,.24,-3.48,.42,0,-6.55)
+ ];
+ eng?.resize();sync()
+}
+let currentPart=-1;
+function sync(){
+ let k=0;
+ while(k<4&&scrollY>=centers[k+1])k++;
+ let t=clamp((scrollY-centers[k])/(centers[k+1]-centers[k]||1));
+ p=k+t;
+ const fade=clamp(1-p*1.85),active=Math.round(clamp(p,0,5));
+ intro.style.opacity=fade;intro.inert=fade<.1;
+ $('#clockring').style.opacity=fade;
+ touch.style.pointerEvents=fade>.9?'auto':'none';
+ root.style.setProperty('--detail',1-fade);
+ const limit=clamp((p-.08)/.62);
+ $('#stage').style.maskImage=!limit?'none':small.matches?
+   'linear-gradient(to bottom,transparent 0%,black '+(limit*13)+'%,black '+(100-limit*62)+'%,transparent '+(110-65*limit)+'%)':
+   'linear-gradient(90deg,transparent '+(limit*43)+'%,black '+(limit*51)+'%)';
+ if(currentPart!==active){
+   currentPart=active;
+   $('#chapNav').classList.toggle('on',active>0);
+   links.forEach((b,j)=>b.setAttribute('aria-current',j+1===active));
+   if(active===1||active===0)eng?.reset()
+ }
+ for(let j=0;j<5;j++){
+  const copy=parts[j].firstElementChild;
+  const show=clamp(1.62-Math.abs(p-j-1)*2);
+  copy.style.opacity=show;
+  copy.style.transform=reduced.matches?'none':'translateY('+((j+1-p)*24)+'px)';
+ }
+ if(!eng)posterPose();else eng.update()
+}
+function getPose(){
+ const i=Math.min(4,Math.floor(p)),x=clamp((p-i-.06)/.88),w=x*x*(3-2*x);
+ return poses[i].map((v,k)=>v+(poses[i+1][k]-v)*w)
+}
+function posterPose(){
+ if(!poses[0])return;
+ const [x,y,size,,,a]=getPose();
+ poster.style.left=x+'px';poster.style.top=y+'px';poster.style.height=size*8.04+'px';
+ poster.style.transform='translate(-50%,-50%) rotate('+(-a)+'rad) scale('+flight.scale+') rotateY('+flight.turn+'rad)'
+}
+function changeModel(n,dir){
+ destination=n;
+ if(busy){queued=[n,dir];return}
+ if(n===model)return;
+ const swap=()=>{
+   model=n;root.dataset.model=model;
+   $('meta[name=theme-color]').content=catalog[model].theme;
+   drawPoster(model);eng?.show(model);translate()
+ };
+ if(!gs||reduced.matches){swap();eng?.reset();return}
+ busy=true;
+ const info=$('#modelInfo');
+ gs.timeline({onComplete:()=>{
+   busy=false;
+   if(queued){const q=queued;queued=null;changeModel(...q)}
+ }}).to(info,{opacity:0,y:11,duration:.23},0)
+ .to(flight,{shift:-dir*1.22,turn:-dir*1.8,scale:.55,duration:.45,ease:'power3.in',onUpdate:()=>{if(!eng)posterPose()}},0)
+ .call(swap)
+ .set(flight,{shift:dir*1.22,turn:dir*1.78})
+ .to(flight,{shift:0,turn:0,scale:1,duration:.83,ease:'power3.out',onUpdate:()=>{if(!eng)posterPose()}})
+ .fromTo(info,{opacity:0,y:14},{opacity:1,y:0,duration:.44,ease:'power2.out'},.58)
+}
+function step(dir){changeModel((destination+dir+catalog.length)%catalog.length,dir)}
+$('#next').onclick=()=>step(1);$('#prev').onclick=()=>step(-1);
+tracks.forEach((t,j)=>t.onclick=()=>changeModel(j,j>model?1:-1));
+$$('.langs button').forEach((b,j)=>b.onclick=()=>{lang=j;translate();trigger?.refresh()});
+$('#explore').onclick=()=>scrollToPart(1);
+$('#home').onclick=()=>scrollToPart(0);
+$('.brand').onclick=e=>{e.preventDefault();scrollToPart(0)};
+$('#rotate').onclick=()=>{
+ if(eng)eng.spin();
+ else if(!reduced.matches)poster.animate([{rotate:'0deg'},{rotate:'360deg'}],{duration:1150,easing:'ease-in-out'})
+};
+const full=$('#fullscreen');
+if(!document.fullscreenEnabled)full.hidden=true;
+full.onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await root.requestFullscreen()}catch{full.hidden=true}};
+document.addEventListener('fullscreenchange',()=>{
+ setLabel(full,text(document.fullscreenElement?'exit':'full'));
+ full.querySelector('path').setAttribute('d',document.fullscreenElement?'M9 3V9H3M21 9H15V3M15 21V15H21M3 15H9V21':'M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15')
+});
+addEventListener('keydown',e=>{
+ if($("#authors").open||e.altKey||e.metaKey||e.ctrlKey)return;
+ if(e.key.startsWith('Arrow')||['PageDown','PageUp','Home','End',' '].includes(e.key))cancelScroll();
+ if((e.key==='ArrowLeft'||e.key==='ArrowRight')&&p<.15){e.preventDefault();step(e.key==='ArrowLeft'?-1:1)}
+});
+let scrollFrame;
+function track(){if(!scrollFrame)scrollFrame=requestAnimationFrame(()=>{scrollFrame=0;sync()})}
+addEventListener('resize',measure);
+addEventListener('scroll',track,{passive:true});
+addEventListener('pageshow',measure);
+translate();
+function setupScroll(){
+ gs=window.gsap;gs?.ticker.lagSmoothing(0);
+ if(gs&&window.ScrollTrigger){
+   gs.registerPlugin(window.ScrollTrigger);
+   trigger=ScrollTrigger.create({trigger:intro,start:'top top',end:()=>'+='+centers[5],invalidateOnRefresh:true,onUpdate:track,onRefresh:measure});
+ }
+ measure()
+}
+document.addEventListener('DOMContentLoaded',setupScroll);
+document.fonts.ready.then(measure);
+// Схематический вид механизма со стороны ротора, без задней крышки.
+function makeMovement(T, i, steel, polish, gold, dark) {
+  const root = new T.Group(), pi = Math.PI, tau = pi * 2, c = Math.cos, s = Math.sin;
+  const chrono = i === 1, cal = catalog[i].calibre;
+  const brass = 0xe7ac52, gilt = 0xffda89, nickel = 0xd5d8db, white = 0xf4f8ff,
+        grey = 0x70767a, shadow = 0x272a31, blue = 0x1c4b89, wine = 0xb0083c;
+  const metal = steel.clone();
+  metal.color.set(0xffffff);
+  metal.metalness = .69;
+  metal.roughness = .31;
+  metal.vertexColors = true;
+  metal.map = null;
+  const v = new T.Color(), links = [], animations = [];
+  let verts = [], colors = [], uv = [], ix = [];
+  // Each moving assembly is drawn in one call. The profile is swept around Z.
+  function point(x,y,z,tint,light=1) {
+    v.set(tint).multiplyScalar(light);
+    colors.push(v.r,v.g,v.b); verts.push(x,y,z); uv.push(.5+x/3,.5+y/3);
+  }
+  function batch(x=0,y=0,mat=metal) {
+    const g = new T.BufferGeometry();
+    g.setAttribute('position', new T.Float32BufferAttribute(verts,3));
+    g.setAttribute('color', new T.Float32BufferAttribute(colors,3));
+    g.setAttribute('uv', new T.Float32BufferAttribute(uv,2));
+    g.setIndex(ix); g.computeVertexNormals();
+    const m = new T.Mesh(g,mat);
+    m.position.set(x,y,0); root.add(m);
+    verts=[]; colors=[]; uv=[]; ix=[];
+    return m;
+  }
+  function sweep(x,y,rows,tint,n=48,teeth=0,a0=0,a1=tau) {
+    const closed = a1-a0 === tau, span = closed ? n : n+1, start=verts.length/3;
+    for(let j=0;j<span;j++){
+      const a=a0+(a1-a0)*j/n, dx=c(a), dy=s(a);
+      const lift = (j%4===1 || j%4===2) ? teeth : 0;
+      for(let k=0;k<rows.length;k++) {
+        const [r,z,light=1,offset=false] = rows[k], rr = r+(offset?lift:0);
+        point(x+rr*dx, y+rr*dy, z, tint,light);
+        if(j<n && k<rows.length-1) {
+          const f=start+j*rows.length+k, b=start+((j+1)%span)*rows.length+k;
+          ix.push(f,b,b+1, f,b+1,f+1);
+        }
+      }
+    }
+  }
+  function ring(x,y,r,inner,z,h,tint,n=40,teeth=0,start=0,end=tau) {
+    const chamfer = Math.min(.008,h*.32,(r-inner)*.22);
+    sweep(x,y,[
+      [r,z,.23,1],[r,z+h-chamfer,.66,1],[r-chamfer,z+h,1.45,1],
+      [r-chamfer*1.6,z+h,1,1],[inner+chamfer,z+h,1],
+      [inner,z+h-chamfer,.48],[inner,z,.22]
+    ],tint,n,teeth,start,end);
+  }
+  function disk(x,y,r,z,tint,n=24){
+    sweep(x,y,[[r,z],[0,z]],tint,n);
+  }
+  function link(ax,ay,bx,by,ra,rb,z,h,tint) {
+    if(h>.035)links.push([ax,ay,bx,by,ra+rb]);
+    const p=new T.Shape(), l=Math.hypot(by-ay,bx-ax);
+    p.absarc(0,0,ra,pi/2,pi*1.5);
+    p.absarc(l,0,rb,-pi/2,pi/2);
+    p.closePath();
+    const b=Math.min(.009,h*.24,ra*.45,rb*.45);
+    const g=new T.ExtrudeGeometry(p,{depth:h-b*2,bevelEnabled:true,bevelSize:b,
+      bevelThickness:b,bevelSegments:1,curveSegments:5});
+    g.rotateZ(Math.atan2(by-ay,bx-ax)).translate(ax,ay,z+b);
+    const pos=g.attributes.position, norm=g.attributes.normal;
+    for(let j=0;j<pos.count;j++) {
+      const nz=norm.getZ(j);
+      ix.push(verts.length/3);
+      point(pos.getX(j),pos.getY(j),pos.getZ(j),tint,nz>.95?1:nz>.1?1.6:.4);
+    }
+    g.dispose();
+  }
+  function bolt(x,y,r,z,gem=false,a=x*8+y*18) {
+    disk(x,y,r*1.17,z,shadow);
+    ring(x,y,r,r*.61,z+.001,.014,gem?gilt:grey,24);
+    if(gem){
+      ring(x,y,r*.72,r*.39,z+.006,.018,wine,20);
+      disk(x,y,r*.44,z+.023,0x570222,20);
+      disk(x,y,r*.23,z+.025,0xf65e90,16);
+      disk(x-r*.29,y+r*.27,r*.135,z+.026,white,10);
+    } else {
+      ring(x,y,r*.84,0,z+.005,.015,white,24);
+      const dx=c(a)*r*.57, dy=s(a)*r*.57;
+      link(x-dx,y-dy,x+dx,y+dy,r*.08,r*.08,z+.02,.004,shadow);
+    }
+  }
+  function spokes(r,w,n,z,h,tint,start=0,hub=.18) {
+    for(let j=0;j<n;j++){
+      const a=start+j*tau/n, x=c(a)*r,y=s(a)*r;
+      link(x*hub,y*hub,x*.945,y*.945,w*1.16,w,z,h,tint);
+    }
+  }
+  // Soft contact shadows under the bridges and the moving rotor.
+  function shade(rotor,z){
+    const cv=document.createElement('canvas'); cv.width=cv.height=512;
+    const ctx=cv.getContext('2d');
+    ctx.translate(256,256); ctx.scale(512/3,-512/3);
+    ctx.filter='blur(6px)'; ctx.lineCap='round';
+    for(const [x,y,X,Y,w] of links) {
+      ctx.beginPath();ctx.moveTo(x,y-.022);ctx.lineTo(X,Y-.022);
+      ctx.lineWidth=w+.042;ctx.stroke();
+    }
+    if(rotor){
+      ctx.beginPath();ctx.arc(0,0,1.204,-pi+.202,-.202);ctx.lineCap='butt';
+      ctx.lineWidth=.392;ctx.stroke();
+      ctx.beginPath();ctx.arc(0,0,.348,0,tau);ctx.fill();
+    }
+    links.length=0;
+    const g=new T.CircleGeometry(1.493,96);
+    const m=new T.MeshBasicMaterial({map:new T.CanvasTexture(cv),transparent:true,
+      opacity:.67,depthWrite:false});
+    const shade=new T.Mesh(g,m);
+    shade.position.z=z;root.add(shade);
+    return shade;
+  }
+  // Radial and linear brushing, recesses and lettering.
+  function finish(rotor) {
+    const cv=document.createElement('canvas'); cv.width=cv.height=1024;
+    const ctx=cv.getContext('2d'), scale=1024/3;
+    ctx.translate(512,512); ctx.scale(scale,scale);
+    const light=ctx.createLinearGradient(-1.3,.03,1.3,1.16);
+    ['#fff','#949aa1','#dfe1e2','#fff','#b4b7ba','#f2f4f7','#92969c','#fff'].forEach((color,k)=>light.addColorStop(k/7,color));
+    ctx.fillStyle=light; ctx.fillRect(-1.5,-1.5,3,3);
+    if(rotor===true) {
+      for(let k=0;k<460;k++) {
+        ctx.beginPath(); ctx.arc(0,0,k*.003,0,tau);
+        ctx.strokeStyle='rgba(20,17,12,'+(.035+.063*s(k*7)**2)+')';
+        ctx.lineWidth=.0021; ctx.stroke();
+      }
+      function engrave(text,angle,r,step,size) {
+        ctx.save(); ctx.rotate(-angle);
+        ctx.font='600 '+size+'px Georgia, serif';
+        ctx.textBaseline='middle'; ctx.textAlign='center';
+        ctx.rotate((text.length-1)*step/2);
+        for(const ch of text) {
+          ctx.fillStyle='rgba(255,255,255,.66)'; ctx.fillText(ch,0,r+.005);
+          ctx.fillStyle=chrono?'#543819':'#584021'; ctx.fillText(ch,0,r);
+          ctx.rotate(-step);
+        }
+        ctx.restore();
+      }
+      engrave('ROLEX',0,1.207,.095,.117);
+      engrave('PERPETUAL',-.791,1.201,.068,.075);
+      engrave('CAL. '+cal,.791,1.201,.071,.075);
+      for(const a of [-.384,.384]) {
+        ctx.save(); ctx.rotate(a); ctx.beginPath(); ctx.arc(0,1.202,.015,0,tau);
+        ctx.fillStyle='#6d5429'; ctx.fill(); ctx.restore();
+      }
+    } else if(!rotor) {
+      for(let k=-10;k<=10;k++) {
+        const x=k*.16, grad=ctx.createLinearGradient(x,0,x+.16,0);
+        grad.addColorStop(0,'#afb4ba'); grad.addColorStop(.045,'#fff');
+        grad.addColorStop(.93,'#c5c9ce'); grad.addColorStop(1,'#e5e8ef');
+        ctx.fillStyle=grad; ctx.fillRect(x,-1.5,.16,3);
+      }
+      for(let k=0;k<900;k++){
+        ctx.fillStyle='rgba(29,28,25,'+(.08*s(k*12)**2)+')';
+        ctx.fillRect(-1.5,k/300-1.5,3,.0025);
+      }
+      for(const [x,y,r] of wheels.concat([[-.605,.575,.56],[0,0,.236]])) {
+        const grad=ctx.createRadialGradient(x,-y,r*.28,x,-y,r*1.136);
+        grad.addColorStop(0,'#4c5259'); grad.addColorStop(.75,'#2c3035');
+        grad.addColorStop(1,'rgba(26,26,26,0)'); ctx.fillStyle=grad;
+        ctx.fillRect(x-r*1.15,-y-r*1.15,r*2.3,r*2.3);
+      }
+    }
+    if(rotor==='bridges'){
+      for(let k=0;k<1024;k++){
+        ctx.fillStyle='rgba(22,20,19,'+(.165*s(k*9.6)**2)+')';
+        ctx.fillRect(k/341-1.5,-1.5,.0028,3);
+      }
+    }
+    const map=new T.CanvasTexture(cv); map.colorSpace=T.SRGBColorSpace;
+    map.anisotropy=4;
+    const mat=metal.clone(); mat.map=map;
+    return mat;
+  }
+  const wheels=[
+    [.427,.388,.358,42,6,gilt,1],[.018,.765,.197,23,5,brass,-1],
+    [.973,.113,.249,30,5,chrono?blue:gilt,-1],
+    [.494,-.304,.328,39,6,brass,-1],[-.672,-.377,.355,42,0,nickel,1],
+    [-.06,-.65,.328,39,5,gilt,-1]
+  ];
+  ring(0,0,1.497,0,0,.028,nickel,160);
+  ring(0,0,1.494,1.416,.024,.042,white,160);
+  ring(0,0,1.438,1.404,.062,.016,grey,160);
+  batch(0,0,finish(false));
+  for(const [x,y,r,count,arms,tint,direction] of wheels) {
+    const inner=arms?r*.845:0;
+    ring(0,0,r-.017,inner,.06,.034,tint,count*4,.03);
+    if(arms) {
+      spokes(r*.94,.015,arms,.064,.028,tint);
+      ring(0,0,r*.25,0,.062,.038,tint,32);
+    } else {
+      ring(0,0,r*.84,r*.78,.089,.011,grey,80);
+      for(let j=0;j<3;j++){
+        const a=tau*j/3;
+        ring(c(a)*r*.536,s(a)*r*.536,.059,0,.096,.008,shadow,20);
+      }
+    }
+    ring(0,0,r*.17,0,.099,.016,white,24);
+    const wheel=batch(x,y);
+    animations.push(t=>wheel.rotation.z=direction*(t*.98+pi/2)/count);
+  }
+  // Balance wheel, stud and blue hairspring.
+  const X=-.605,Y=.575;
+  ring(0,0,.523,.459,.104,.037,brass,112);
+  ring(0,0,.507,.487,.139,.007,gilt,108);
+  spokes(.512,.022,4,.107,.031,gilt,.43);
+  for(let k=0;k<8;k++){
+    const a=tau*k/8;
+    ring(.445*c(a),.445*s(a),.026,0,.106,.041,nickel,16);
+  }
+  const balance=batch(X,Y);
+  animations.push(t=>balance.rotation.z=.55*s(t*8*pi));
+  const turns=8, steps=turns*38;
+  for(let j=0;j<=steps;j++){
+    const a=j/38*tau,r=.064+j/steps*.32;
+    for(const R of [r,r-.013]) point(X+R*c(a),Y+R*s(a),.153,blue,1.25);
+    const q=j*2; if(j<steps)ix.push(q,q+2,q+1,q+1,q+2,q+3);
+  }
+  ring(X,Y,.102,0,.144,.024,gilt,32);
+  link(X-.616,Y-.188,X+.623,Y+.19,.076,.066,.155,.042,nickel);
+  link(X-.605,Y-.184,X+.612,Y+.186,.023,.025,.196,.004,grey);
+  ring(X,Y,.12,0,.19,.018,white,48);
+  bolt(X,Y,.082,.209,true);
+  bolt(X-.616,Y-.188,.046,.199);
+  bolt(X+.623,Y+.19,.043,.199);
+  // Bridges and chatons.
+  link(1.028,.73,.427,.388,.146,.094,.113,.049,nickel);
+  link(.355,1.113,.427,.388,.189,.092,.113,.049,nickel);
+  link(.354,1.1,.416,.588,.05,.024,.161,.005,grey);
+  link(.65,.521,1.053,.752,.023,.042,.161,.005,grey);
+  link(-1.115,-.513,-.672,-.377,.159,.13,.111,.038,white);
+  link(-.672,-.377,-.06,-.65,.13,.109,.111,.038,white);
+  link(-.06,-.65,.494,-.304,.109,.096,.111,.038,nickel);
+  link(.494,-.304,1.119,-.6,.096,.147,.111,.038,nickel);
+  bolt(.427,.388,.073,.164,true);
+  bolt(1.028,.73,.067,.164); bolt(.355,1.113,.078,.164);
+  bolt(.494,-.304,.064,.151,true); bolt(-.06,-.65,.065,.151,true);
+  bolt(-.672,-.377,.08,.151); bolt(.973,.113,.073,.116,true);
+  bolt(-1.115,-.513,.075,.151); bolt(1.119,-.6,.073,.151);
+  for(const [x,y] of [[-.18,1.239],[-1.279,-.029],[.767,.996],[.377,-1.19],[1.255,-.165],[-.724,-1.04]]) {
+    bolt(x,y,.072,.036);
+  }
+  batch(0,0,finish('bridges'));
+  shade(false,.104);
+  // Open-worked oscillating weight.
+  const tone=chrono?gilt:white;
+  for(const a of [-pi+.292,-pi/2,-.292]) {
+    link(.154*c(a),.154*s(a),1.096*c(a),1.096*s(a),.105,.077,.205,.046,tone);
+    link(.346*c(a),.346*s(a),.937*c(a),.937*s(a),.031,.025,.251,.008,chrono?brass:grey);
+  }
+  const l=-pi+.212,u=-.212;
+  ring(0,0,1.382,1.027,.202,.059,tone,110,0,l,u);
+  ring(0,0,1.369,1.345,.259,.011,chrono?gilt:nickel,110,0,l,u);
+  ring(0,0,1.073,1.048,.259,.011,chrono?gilt:nickel,110,0,l,u);
+  ring(0,0,.31,.116,.209,.05,tone,80);
+  ring(0,0,.246,.129,.256,.009,shadow,72);
+  for(let k=0;k<11;k++) {
+    const a=tau*k/11;
+    ring(.185*c(a),.185*s(a),.035,0,.262,.018,white,16);
+  }
+  ring(0,0,.136,0,.214,.054,gilt,56);
+  bolt(0,0,.086,.269);
+  const weight=batch(0,0,finish(true));
+  const penumbra=shade(true,.201);
+  root.userData.tick=t=>{
+    for(const animate of animations)animate(t);
+    weight.rotation.z=penumbra.rotation.z=.24*s(t*.88)+.1*s(t*1.46);
+  };
+  return root;
+}
+// Затенение внутри браслета хранится в цветах вершин и не требует дополнительного прохода.
+function shadeBand(root,fromGLB=false){
+ root.traverse(mesh=>{
+  if(!mesh.isMesh)return;
+  const geo=mesh.geometry,pos=geo.getAttribute('position'),nor=geo.getAttribute('normal');
+  const rgb=new Float32Array(pos.count*3);
+  for(let j=0;j<pos.count;j++){
+    const y=fromGLB?pos.getZ(j):pos.getY(j),z=fromGLB?-pos.getY(j):pos.getZ(j)+3.14;
+    const ny=fromGLB?nor.getZ(j):nor.getY(j),nz=fromGLB?-nor.getY(j):nor.getZ(j);
+    const dot=(y*ny+z*nz)/(Math.hypot(y,z)||1),depth=clamp((.13-dot)*1.3);
+    const face=1-(.81-.1*clamp(Math.abs(y)/4))*depth;
+    const v=face*(1-.18*clamp((1-Math.abs(dot))*2));
+    rgb.set([v*(1-depth*.13),v,v*(1+depth*.055)],j*3)
+  }
+  geo.setAttribute('color',new T.BufferAttribute(rgb,3));
+  mesh.material=mesh.material.clone();mesh.material.vertexColors=true
+ })
+}
+// Процедурная модель. Единица соответствует примерно 10 мм.
+// Внутренние группы независимы, чтобы заменять узлы из GLB без вспышки при загрузке.
+function makeWatch(i){
+ const sub=i===0,day=i===1,blue=i===2,gmt=i===3,explorer=i===4,group=new T.Group();
+ const diver=sub||gmt,sport=diver||explorer,jubilee=blue||gmt;
+ const shape=new T.Group(),band=new T.Group(),caseBody=new T.Group(),bezel=new T.Group(),seconds=new T.Group(),details=new T.Group(),lid=new T.Group();
+ group.add(shape,band,caseBody,bezel,details,seconds,lid);
+ const material=(color,metalness,roughness)=>new T.MeshStandardMaterial({color,metalness,roughness});
+ const steel=material(0xb4b7bb,.991,.202),polish=material(0xb9bbbf,.997,.119),bright=material(0xe1e5ee,.91,.19),gold=material(0xe6ab55,.97,.2),dark=material(0x181a1d,.73,.29),black=material(0x151516,.06,.54);
+ const trim=day?gold:polish,satin=day?gold:steel,hands=day?gold:bright,shiny=day?material(0xffcf83,.63,.22):bright;
+ const lume=material(0xfafbf0,.1,.33);lume.emissive.set(0xdfefea);lume.emissiveIntensity=.228;
+ function add(g,geo,m,x=0,y=0,z=0){const o=new T.Mesh(geo,m);o.position.set(x,y,z);g.add(o);return o}
+ function box(g,m,x,y,z,w,h,d,f=.02){return add(g,new RoundedBoxGeometry(w,h,d,1,Math.min(f,d/2,h/2,w/2)),m,x,y,z)}
+ function cyl(g,m,r,z,h,x=0,y=0,N=96){return add(g,new T.CylinderGeometry(r,r,h,N).rotateX(Math.PI/2),m,x,y,z)}
+ function ring(g,m,r,z,d,x=0,y=0,n=144){return add(g,new T.TorusGeometry(r,d,8,n),m,x,y,z)}
+ function plate(g,m,pts,z,d,b=.012){
+  const path=new T.Shape(pts.map(p=>new T.Vector2(...p)));
+  return add(g,new T.ExtrudeGeometry(path,{depth:d,bevelThickness:b,bevelSize:b,bevelSegments:2}),m,0,0,z)
+ }
+ function lathe(g,m,profile){
+  const geo=new T.LatheGeometry(profile.map(p=>new T.Vector2(...p)),144).rotateX(Math.PI/2);
+  return add(g,geo,m)
+ }
+ // Корпус и задняя крышка с последовательными фасками
+ lathe(caseBody,satin,[[0,-.44],[1.75,-.44],[1.88,-.355],[1.958,-.26],[1.958,.133],[1.94,.206],[1.81,.27],[0,.27]]);
+ ring(caseBody,trim,1.914,-.29,.046);
+ for(const side of [-1,1])for(const sign of [-1,1]){
+   const l=plate(caseBody,satin,[[1.02,1.27],[1.96,.34],[1.79,1.27],[1.31,2.375],[1.05,2.39]],-.32,.48,.044);
+   const pos=l.geometry.attributes.position;
+   for(let j=0;j<pos.count;j++){const y=pos.getY(j);pos.setZ(j,pos.getZ(j)-.14*Math.max(0,y-1.25)**2)}
+   l.geometry.computeVertexNormals();l.scale.set(side,sign,1)
+ }
+ if(!blue&&!explorer)for(const sy of [-1,1]){
+  const guard=plate(caseBody,satin,[[1.65,.31],[2.15,.365],[2.13,.62],[1.76,1.02]],-.25,.36,.05);
+  guard.scale.y=sy
+ }
+ function winder(y,x,r){
+   for(const [len,pos,rad,mat] of [[.40,x-.27,r*.75,trim],[.21,x-.1,r,satin],[.03,x+.013,r*.92,trim],[.037,x-.217,r*.99,trim]]){
+    const o=cyl(caseBody,mat,rad,-.05,len,pos,y,48);o.rotation.y=Math.PI/2
+   }
+   for(let k=0;k<30;k++){
+    const a=TAU*k/30;
+    add(caseBody,new T.BoxGeometry(.19,r*.124,.04),trim,x-.106,y+r*Math.sin(a),-.05+r*Math.cos(a)).rotation.x=-a
+   }
+   for(let k=-2;k<=2;k++){
+    const a=.245*k;
+    box(caseBody,shiny,x+.039,y+.007,r*.24*k-.05,.016,.20,.026,.005).rotation.x=a;
+    cyl(caseBody,shiny,.022,r*.31*k-.05,.015,x+.045,y+.118,10).rotation.y=Math.PI/2
+   }
+ }
+ winder(0,(blue||explorer)?2.25:2.398,(blue||explorer)?.26:.338);
+ if(day){winder(1,2.12,.248);winder(-1,2.12,.248)}
+ cyl(lid,dark,1.79,-.45,.035);
+ lathe(lid,steel,[[0,-.625],[1.34,-.625],[1.51,-.575],[1.59,-.51],[1.73,-.46],[1.74,-.42],[0,-.42]]);
+ ring(lid,trim,1.58,-.526,.023);
+ ring(lid,polish,1.32,-.625,.012);
+ for(let j=0;j<100;j++){const a=j*TAU/100;add(lid,new T.BoxGeometry(.035,.136,.036),steel,1.657*Math.sin(a),1.657*Math.cos(a),-.49).rotation.set(.4,0,-a,'ZXY')}
+ // Каждое звено идёт по эллипсу. Внутренние ряды сдвинуты на ползвена.
+ const N=jubilee?20:14;
+ if(day){
+   // Непрерывный профиль эластомера с утолщением по середине.
+   const section=[[-.95,-.14],[.95,-.14],[1,-.088],[1,.058],[.965,.096],[.66,.111],[.602,.135],[.55,.15],[-.55,.15],[-.602,.135],[-.66,.111],[-.965,.096],[-1,.058],[-1,-.088]];
+   const v=[],idx=[],uv=[],count=section.length;
+   for(let j=0;j<=162;j++){
+    const a=.48+(TAU-.96)*j/162,b=1-.19*clamp((Math.min(a,TAU-a)-.48)*1.14);
+    for(let t=0;t<count;t++){
+      const [x,z]=section[t],o=j*count+t,m=t===count-1?o+1-count:o+1;
+      v.push(x*b,(3.94+z)*Math.sin(a),-3.14+(4.05+z)*Math.cos(a));
+      uv.push(t/count,j/162);if(j<162)idx.push(o,o+count,m,m,o+count,m+count)
+    }
+   }
+   const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(v,3));
+   g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));g.setIndex(idx);g.computeVertexNormals();
+   add(band,g,black)
+ }
+ for(const sy of [-1,1]){
+  const link=(a,w,x,l,mat,round,depth=.29,lift=0)=>{
+    const o=box(band,mat,x,sy*(3.94+lift)*Math.sin(a),-3.14+(4.05+lift)*Math.cos(a),w,l,depth,round);
+    o.rotation.x=-sy*a
+  };
+  if(day)continue;
+  box(band,satin,0,sy*2.045,-.097,2.01,.755,.347,.06).rotation.x=sy*-.22;
+  const start=.63,span=(Math.PI-start)/N;
+  for(let k=0;k<N;k++){
+   const a=start+span*(k+.5),b=1-.204*clamp((a-start)*1.12),length=span*4;
+   if(jubilee){
+    for(const s of [-1,1]){
+     link(a,.516*b,s*.758*b,length*.986,steel,.066,.298);
+     link(a-.44*span,.30*b,s*.323*b,length*.99,polish,.074,.343,.012)
+    }
+    link(a,.312*b,0,length*.97,bright,.071,.338,.012)
+   }else{
+    for(const s of [-1,1]){
+     link(a,.513*b,s*.754*b,length*.985,steel,.071,.302);
+     const pin=cyl(band,polish,.085,-3.14+4.05*Math.cos(a),.027,1.01*b*s,sy*3.94*Math.sin(a),22);
+     pin.rotation.y=Math.PI/2
+    }
+    link(a-span*.45,.958*b,0,length*.984,steel,.078,.331,.007)
+   }
+  }
+ }
+ // Застёжка
+ box(band,satin,0,0,-7.22,1.74,2.74,.23,.09);
+ box(band,trim,0,.82,-7.335,1.704,.68,.098,.043);
+ box(band,satin,0,-.57,-7.33,1.475,1.88,.069,.028);
+ for(let j=-2;j<=2;j++){
+   box(band,shiny,.083*j,.835,-7.404,.049,.33,.051).rotation.z=-.22*j;
+   cyl(band,shiny,.041,-7.406,.058,.128*j,1.01-.022*Math.abs(j),16)
+ }
+ // Керамическая вставка, вращающийся рифлёный край и шкала
+ const rd=diver?1.467:explorer?1.674:1.591;
+ function mapped(a,m,rough){
+  const texture=new T.CanvasTexture(a);texture.colorSpace=T.SRGBColorSpace;texture.anisotropy=Math.min(8,aniso);
+  const mat=material(0xffffff,m,rough);mat.map=texture;return mat
+ }
+ const {dial,rim}=dialArt(i);
+ if(explorer){
+  lathe(bezel,polish,[[rd,.23],[1.9,.19],[1.963,.238],[1.972,.324],[1.956,.395],[1.931,.442],[1.79,.554],[1.734,.584],[rd,.574],[rd,.23]]);
+ }else lathe(bezel,trim,[[rd,.23],[1.94,.198],[1.986,.237],[1.986,.404],[1.94,.49],[rd,.517],[rd,.23]]);
+ ring(bezel,dark,1.936,.19,.018);
+ if(diver){
+  for(let j=0;j<120;j++){
+   const a=j*TAU/120;
+   const o=add(bezel,new T.CylinderGeometry(.049,.049,.166,6),polish,1.992*Math.sin(a),1.992*Math.cos(a),.327);
+   o.rotation.set(Math.PI/2,0,-a,'ZXY')
+  }
+ }else if(blue){
+  const vv=[];
+  for(let j=0;j<192;j++){
+   const p=(k,r,z)=>[r*Math.sin(k*TAU/192),r*Math.cos(k*TAU/192),z];
+   const a=p(j,1.975,j%2?.435:.51),b=p(j+1,1.975,j%2?.51:.435),c=p(j,1.636,.582),d=p(j+1,1.636,.582);
+   vv.push(...a,...c,...d,...a,...d,...b)
+  }
+  const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(vv,3));geo.setAttribute("uv",new T.Float32BufferAttribute(new Float32Array(vv.length/3*2),2));geo.computeVertexNormals();add(bezel,geo,polish)
+ }
+ if(!blue&&!explorer){
+   const res=192,geo=new T.RingGeometry(rd+.033,1.965,res);
+   const p=geo.attributes.position,u=geo.attributes.uv;
+   for(let j=0;j<p.count;j++){
+    u.setXY(j,.5+p.getX(j)/4,.5+p.getY(j)/4);
+    p.setZ(j,.519+(1.965-Math.hypot(p.getX(j),p.getY(j)))*.106)
+   }
+   const rimMat=mapped(rim,.24,.29);rimMat.envMapIntensity=.36;
+   add(bezel,geo,rimMat);
+   if(sub){ring(bezel,trim,.098,.58,.016,0,1.788,36);cyl(bezel,lume,.09,.58,.019,0,1.788,32)}
+ }
+ if(!explorer)ring(bezel,trim,1.964,blue?.467:.515,.021);
+ ring(bezel,trim,rd+.042,.567,.03);
+ lathe(details,steel,[[rd+.024,.57],[rd-.018,.389],[rd-.018,.297]]);
+ // Циферблат, индексы и детали стрелок
+ const lacquer=mapped(dial,.09,.38);lacquer.envMapIntensity=.06;
+ add(details,new T.CircleGeometry(rd,144),lacquer,0,0,.312);
+ const s=rd/640;
+ for(let n=0;n<12;n++){
+   if((!sport&&!n)||(!day&&n===3)||(explorer&&n>0&&n%3===0))continue;
+   const unit=new T.Group();details.add(unit);unit.rotation.z=-n*TAU/12;
+   if(sport&&n===0){
+    plate(unit,bright,[[-79*s,565*s],[79*s,565*s],[0,371*s]],.322,.029,.01);
+    plate(unit,lume,[[-63*s,554*s],[63*s,554*s],[0,396*s]],.356,.006,.006)
+   }else if(diver&&n%3){
+    cyl(unit,polish,.139,.35,.046,0,510*s,40);
+    ring(unit,bright,.124,.376,.017,0,510*s,36);
+    cyl(unit,lume,.111,.379,.009,0,510*s,34)
+   }else{
+    const ht=day?.178:diver?.414:.431,w=day?.127:diver?.17:.157,y=566*s-ht/2;
+    box(unit,trim,0,y,.351,w,ht,.071,.022);
+    box(unit,lume,0,y,.39,w-.051,ht-.064,.018,.008)
+   }
+ }
+ if(explorer){
+  // Выпуклые цифры с полированной окантовкой и светящейся вставкой.
+  const three=new T.Shape();
+  three.moveTo(-.144,.211);three.lineTo(.131,.211);three.lineTo(.131,.144);
+  three.lineTo(.032,.041);three.bezierCurveTo(.208,.028,.19,-.219,.006,-.219);
+  three.bezierCurveTo(-.093,-.219,-.146,-.183,-.151,-.09);
+  three.lineTo(-.081,-.09);three.bezierCurveTo(-.066,-.178,.076,-.169,.076,-.078);
+  three.bezierCurveTo(.076,-.018,.014,-.008,-.047,-.017);
+  three.lineTo(-.047,.047);three.lineTo(.046,.145);three.lineTo(-.144,.145);three.closePath();
+  const six=new T.Shape();
+  six.moveTo(.141,.102);six.lineTo(.07,.102);six.bezierCurveTo(.048,.196,-.076,.173,-.078,.009);
+  six.bezierCurveTo(-.011,.089,.148,.06,.148,-.083);
+  six.bezierCurveTo(.148,-.255,-.159,-.302,-.159,-.009);
+  six.bezierCurveTo(-.159,.269,.101,.281,.141,.102);six.closePath();
+  const hole=new T.Path();hole.absellipse(-.004,-.085,.077,.075,0,TAU,true);six.holes.push(hole);
+  for(const [form,x,y,turn] of [[three,1.225,0,0],[six,0,-1.208,0],[six,-1.225,0,Math.PI]]){
+   const base=new T.ExtrudeGeometry(form,{depth:.031,bevelThickness:.014,bevelSize:.018,bevelSegments:3,curveSegments:10});
+   add(details,base,bright,x,y,.337).rotation.z=turn;
+   add(details,new T.ShapeGeometry(form,10),lume,x,y,.385).rotation.z=turn
+  }
+ }
+ if(gmt){
+  const red=material(0xd91529,.22,.28);red.emissive.set(0x520008);
+  const arrow=new T.Group();details.add(arrow);arrow.rotation.z=1.79;
+  box(arrow,red,0,.526,.405,.043,1.15,.016,.007);
+  plate(arrow,red,[[-.131,1.045],[0,1.366],[.131,1.045]],.401,.011,.006);
+  plate(arrow,lume,[[-.088,1.079],[0,1.288],[.088,1.079]],.416,.004,.002)
+ }
+ if(!day&&!explorer){
+  const lens=new T.MeshStandardMaterial({color:0xaacbdd,transparent:true,depthWrite:false,opacity:.12,metalness:1,roughness:.078,envMapIntensity:2.6});
+  const result=box(details,lens,416*s,0,.61,295*s,218*s,.135,.086);result.renderOrder=4
+ }
+ const glass=material(0xb8d7ff,1,.15);
+ Object.assign(glass,{transparent:true,opacity:.032,depthWrite:false,envMapIntensity:1.55});
+ add(details,new T.CircleGeometry(rd,128),glass,0,0,.581).renderOrder=3;
+ for(let k=0;k<2;k++){
+   const part=new T.Group();details.add(part);part.rotation.z=k?-1.065:.998;
+   const len=(k?.911:.602)*rd,z=.435+k*.046,w=(k?.054:.066)*(sport?1:.69);
+   plate(part,hands,[[-w,-.09],[-w,len-.15],[0,len],[w,len-.15],[w,-.09]],z,.018,.008);
+   box(part,lume,0,len*.482,z+.026,w*1.19,len*.719,.009,.004);
+   if(!k&&sport){
+    const y=rd*.447;
+    ring(part,bright,.147,z+.04,.022,0,y,40);cyl(part,lume,.129,z+.04,.013,0,y,40);
+    for(let p=0;p<3;p++){const a=TAU*p/3;box(part,bright,.068*Math.sin(a),y+.068*Math.cos(a),z+.057,.025,.142,.009).rotation.z=-a}
+   }
+ }
+ box(seconds,hands,0,.47,.549,.021,1.9,.019,.006);
+ if(sport){ring(seconds,bright,.072,.549,.011,0,.79,32);cyl(seconds,lume,.068,.563,.012,0,.79,32);cyl(seconds,bright,.05,.559,.014,0,-.47,24)}
+ cyl(details,trim,.095,.537,.056,0,0,44);cyl(details,bright,.046,.567,.012,0,0,32);
+ // Объединяем статические детали по материалу, сохраняя независимое вращение секундной стрелки.
+ function batch(g){
+  const packs=new Map();g.updateMatrixWorld(true);
+  g.traverse(o=>{
+   if(!o.isMesh)return;
+   if(!packs.has(o.material))packs.set(o.material,[]);
+   const geo=o.geometry.index?o.geometry.toNonIndexed():o.geometry;
+   geo.applyMatrix4(o.matrixWorld);
+   if(o.matrixWorld.determinant()<0){
+    for(const attr of Object.values(geo.attributes)){
+     const a=attr.array,w=attr.itemSize;
+     for(let j=0;j<attr.count;j+=3)for(let l=0;l<w;l++){
+       const k=j*w+l;[a[k],a[k+w]]=[a[k+w],a[k]]
+     }
+    }
+   }
+   packs.get(o.material).push(geo)
+  });
+  g.clear();
+  for(const [m,parts] of packs){
+    const merged=mergeGeometries(parts,false);
+    const mesh=add(g,merged,m);
+    if(m.transparent)mesh.renderOrder=m===glass?3:4;
+    for(const b of parts)b.dispose()
+  }
+ }
+ for(const g of [caseBody,band,bezel,lid,details,seconds])batch(g);
+ shadeBand(band);
+ const holder=cyl(shape,dark,1.805,day?-.86:-.465,.142);
+ const surround=ring(shape,steel,1.591,day?-.95:-.595,.089);
+ const collar=ring(shape,trim,1.743,day?-.933:-.552,.025);
+ let movement;
+ function tick(t,p){
+   seconds.rotation.z=-TAU*((28+t)%60)/60;
+   const glow=clamp(1-Math.abs(3-p)*2.35);
+   lume.color.setRGB(1-.81*glow,1-.11*glow,1);
+   lume.emissive.setRGB(.82-.78*glow,.85+.35*glow,.79+.9*glow);
+   const opening=clamp(1-Math.abs(4-p)*2.45);
+   surround.visible=collar.visible=holder.visible=opening>0;
+   if(p>2.5&&!movement){
+     movement=makeMovement(T,i,steel,polish,gold,dark);movement.rotation.y=Math.PI;group.add(movement)
+   }
+   if(movement){
+     movement.visible=opening>0;
+     if(opening>0){movement.position.z=-(day?.88:.52)-opening*.21;movement.userData.tick(t)}
+   }
+   lid.position.x=opening*5.2;lid.visible=opening<.81;
+   lid.scale.setScalar(Math.max(.01,1-opening*1.4));
+   band.visible=opening<.48;
+   if(group.userData.remoteBand)group.userData.remoteBand.visible=band.visible
+ }
+ return {i,group,tick,band,caseBody,bezel,steel,gold,polish,trim,shape}
+}
+// Студийный свет. HDR-панели формируют длинные блики на полированных поверхностях.
+function studio(renderer){
+ const w=1024,h=512,data=new Float32Array(w*h*4),pi=Math.PI;
+ const light=(x,a,b,s)=>clamp((x-a)/s)*clamp((b-x)/s);
+ for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+  const u=(x/w-.5)*TAU,v=(y/h-.5)*pi,axis=u-v*.22;
+  const a=light(axis,.4,.78,.055)*light(v,-.86,1.32,.13);
+  const b=light(axis,2.11,2.69,.12)*light(v,-1.1,1.32,.18);
+  const l=light(v-.2*Math.cos(u*2),.45,.78,.075);
+  const k=light(v+.21*Math.cos(u*3),-.83,-.57,.14);
+  const r=light(axis,-2.53,-1.03,.07)*light(v,-.45,1.41,.22);
+  const strip=light(v+.32*Math.sin(u),-.36,-.3,.014);
+  const z=.003+a*1.91+b*1.96+l*2.2+k*.87+r*1.6+strip*3.5+light(v,1.04,2,.2)*.38+.03*Math.abs(Math.sin(u*3));
+  const j=4*(y*w+x);data[j]=z*.976;data[j+1]=z;data[j+2]=z*1.037;data[j+3]=1
+ }
+ const map=new T.DataTexture(data,w,h,T.RGBAFormat,T.FloatType);
+ map.mapping=T.EquirectangularReflectionMapping;map.needsUpdate=true;
+ const pm=new T.PMREMGenerator(renderer),env=pm.fromEquirectangular(map);
+ map.dispose();pm.dispose();return env
+}
+// Файлы-источники имеют разные ориентацию и единицы измерения.
+// Подгоняем корпус по его габаритам без учёта подставок и ремешков.
+// Для каждой версии используем собственную разметку, стекло и стрелки.
+function fitExternal(gltf,watch){
+ const {steel,trim,polish}=watch,i=catalog[watch.i].base;
+ const root=gltf.scene,remote=new T.Group(),shell=new T.Group(),strap=new T.Group();
+ const pick=(id,target,m)=>{
+   const src=root.getObjectByName(id);
+   if(!src)throw Error('GLB structure');
+   const node=src.clone();
+   if(i===2)node.rotation.set(0,0,0);
+   node.traverse(mesh=>{if(mesh.isMesh){mesh.material=m;mesh.frustumCulled=false}});
+   target.add(node)
+ };
+ if(i===0){
+   pick('Object_5',shell,steel);
+   pick('Object_3',strap,steel);pick('Object_4',strap,polish)
+ }else if(i===1){
+   pick('housing',shell,trim);
+   for(const k of ['wheel_01','wheel_02','wheel_03'])pick(k,shell,trim)
+ }else{
+   pick('case_rolex',shell,polish);
+   pick('clasp',shell,steel);pick('clasp_logo',shell,polish);
+   pick('case_bolts',shell,steel)
+ }
+ remote.add(shell,strap);
+ remote.rotation.x=(i===0?-1:1)*Math.PI/2;
+ 
+ remote.updateMatrixWorld(true);
+ const bounds=new T.Box3().setFromObject(shell.children[0],true);
+ const size=bounds.getSize(new T.Vector3()),center=bounds.getCenter(new T.Vector3());
+ const factor=[4.856,4.924,4.86][i]/size.y;
+ if(!Number.isFinite(factor)||factor<=0||size.x/size.y<.68||size.x/size.y>1.2)throw Error('GLB dimensions');
+ remote.scale.setScalar(factor);
+ remote.position.set(-center.x*factor+[.194,.141,0][i],-center.y*factor,.259-bounds.max.z*factor);
+ if(i===0){
+  strap.position.y=-.068;
+  strap.scale.z=.991;shadeBand(strap,true)
+ }
+
+ const used=new Set();
+ remote.traverse(o=>{if(o.isMesh)used.add(o.geometry)});
+ root.traverse(o=>{
+   if(!o.isMesh)return;
+   if(!used.has(o.geometry))o.geometry.dispose();
+   for(const key of Object.keys(o.material))if(o.material[key]?.isTexture)o.material[key].dispose();
+   o.material.dispose()
+ });
+ return remote
+}
+async function loadCase(watch){
+ const stop=new AbortController(),timeout=setTimeout(()=>stop.abort(),14000);
+ let decoder;
+ try{
+   const url=sources[watch.i];
+   const [response,{GLTFLoader}]=await Promise.all([fetch(url,{signal:stop.signal,mode:'cors',credentials:'omit'}),import('three/addons/loaders/GLTFLoader.js')]);
+   if(!response.ok||Number(response.headers.get('Content-Length'))>12000000)throw Error('GLB response');
+   const data=await response.arrayBuffer();
+   const header=new DataView(data);
+   if(data.byteLength>12000000||header.getUint32(0,true)!==0x46546c67||header.getUint32(4,true)!==2||header.getUint32(8,true)!==data.byteLength)throw Error('GLB header');
+   const json=JSON.parse(new TextDecoder().decode(new Uint8Array(data,20,header.getUint32(12,true))));
+   if([...(json.buffers||[]),...(json.images||[])].some(it=>it.uri&&!it.uri.startsWith('data:')))throw Error('GLB references');
+   const loader=new GLTFLoader();
+   if(json.extensionsUsed?.includes('KHR_draco_mesh_compression')){
+    const {DRACOLoader}=await import('three/addons/loaders/DRACOLoader.js');
+    decoder=new DRACOLoader().setDecoderPath('https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/libs/draco/gltf/').setWorkerLimit(1);
+    loader.setDRACOLoader(decoder)
+   }
+   const gltf=await loader.parseAsync(data,'');
+   if(!stop.signal.aborted)return fitExternal(gltf,watch)
+ }catch{
+   // При тайм-ауте, CORS или ошибке разбора уже видна полноценная процедурная версия.
+ }finally{clearTimeout(timeout);decoder?.dispose()}
+}
+// Корпуса с общей геометрией загружаются и декодируются один раз.
+const cases=new Map();
+async function loadExternal(watch){
+ const url=sources[watch.i];
+ if(!cases.has(url))cases.set(url,loadCase(watch));
+ const base=await cases.get(url);
+ if(!base){cases.delete(url);return}
+ const remote=base.clone(),strap=remote.children[1];
+ if(watch.i===0){
+   watch.band.clear();watch.group.userData.remoteBand=strap
+ }else strap.removeFromParent();
+ watch.shape.add(remote);
+ watch.caseBody.visible=false;
+ watch.group.userData.source=url
+}
+let T,mergeGeometries,RoundedBoxGeometry,OrbitControls,aniso=1;
+async function start3D(){
+ [T,{mergeGeometries},{RoundedBoxGeometry},{OrbitControls}]=await Promise.all([
+  import('three'),import('three/addons/utils/BufferGeometryUtils.js'),import('three/addons/geometries/RoundedBoxGeometry.js'),import('three/addons/controls/OrbitControls.js')
+ ]);
+ const output=canvas(10);
+ const context=output.getContext('webgl2',{alpha:true,antialias:true,powerPreference:'high-performance'});
+ if(!context)return;
+ const renderer=new T.WebGLRenderer({canvas:output,context,alpha:true,antialias:true});
+ renderer.setClearColor(0,0);
+ aniso=renderer.capabilities.getMaxAnisotropy();
+ renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=.91;
+ const scene=new T.Scene(),environment=studio(renderer);
+ scene.environment=environment.texture;scene.environmentIntensity=.8;
+ const camera=new T.OrthographicCamera(-1,1,1,-1,.1,20000);camera.position.z=8000;
+ const key=new T.DirectionalLight(0xfffcf7,1.48);key.position.set(-4,6,6);
+ const edge=new T.DirectionalLight(0xcbe3ff,2.25);edge.position.set(1,4,-3);
+ const tint=new T.DirectionalLight(0xa2fce1,.91);tint.position.set(6,-2,.4);
+ scene.add(key,edge,tint,new T.HemisphereLight(0xffffff,0x9baab0,.18));
+ const rig=new T.Group(),pivot=new T.Group();scene.add(rig);rig.add(pivot);
+ const orbitCamera=new T.PerspectiveCamera(35,1,.1,100);orbitCamera.position.set(0,0,10);
+ const controls=new OrbitControls(orbitCamera,touch);
+ controls.enablePan=false;controls.enableZoom=false;controls.enableDamping=true;controls.dampingFactor=.115;
+ controls.rotateSpeed=.68;controls.touches.ONE=T.TOUCH.ROTATE;controls.saveState();
+ let dirty=true,active,running=true,drag=false,freeze=0,phase=0,last=0;
+ const watches=[],hand=new T.Quaternion(),rotation=new T.Quaternion(),from=new T.Euler(),spin={y:0};
+ controls.addEventListener("change",()=>dirty=true);
+ controls.addEventListener('start',()=>{drag=true;gs?.killTweensOf(spin)});
+ controls.addEventListener('end',()=>{drag=false;freeze=performance.now()+2300});
+ function reset(){
+   gs?.killTweensOf(spin);spin.y=0;
+   controls.enableDamping=false;controls.update();controls.reset();controls.enableDamping=true;
+   phase=0;drag=false;freeze=0
+ }
+ function show(i){
+   dirty=true;if(!watches[i])watches[i]=makeWatch(i);
+   if(active)pivot.remove(active.group);
+   active=watches[i];pivot.add(active.group);reset();
+   tint.color.set(catalog[i].tint);
+   if(!active.requested){active.requested=true;loadExternal(active).finally(()=>dirty=true)}
+ }
+ let lastW=0,lastH=0,lastDPR=0;
+ function resize(){
+   if(lastW===viewW&&lastH===viewH&&lastDPR===devicePixelRatio)return;
+   lastW=viewW;lastH=viewH;lastDPR=devicePixelRatio;
+   dirty=true;const w=Math.min(viewW,Math.ceil(Math.max(viewW*.833,viewH*1.34))),h=viewH;
+   output.style.width=w+'px';
+   renderer.setPixelRatio(Math.min(2,Math.max(1,devicePixelRatio),Math.sqrt(3000000/(w*h))));
+   renderer.setSize(w,h,false);
+   Object.assign(camera,{left:-w/2,right:w/2,top:h/2,bottom:-h/2});
+   camera.updateProjectionMatrix()
+ }
+ function render(now){
+  if(!running)return;dirty=false;
+  const dt=clamp((now-last)*.001,0,.06);last=now;
+  if(!drag&&now>freeze&&!reduced.matches&&p<.5)phase+=dt*.45;
+  const [x,y,size,rx,ry,rz,fy,fz,fx]=getPose(),wow=clamp(1-p*1.8);
+  controls.enabled=p<.09&&!busy;controls.update();
+  hand.copy(orbitCamera.quaternion).invert();
+  const sw=wow*Math.sin(phase);
+  const yaw=Math.max(Math.abs(hand.y),Math.abs(hand.x),Math.abs(Math.sin(spin.y*.5)));
+  const orbitMix=clamp(yaw*3)*wow;
+  rotation.setFromEuler(from.set(rx+.06*sw,ry+(small.matches?.084:.137)*sw+flight.turn+spin.y,rz+.022*sw,'ZXY'));
+  rig.quaternion.copy(hand).multiply(rotation);
+  const canvasMid=viewW-camera.right;
+  output.style.transform='translateX('+(canvasMid-camera.right+flight.shift*viewW)+'px)';
+  rig.position.set(x-canvasMid,viewH/2-y,0);rig.scale.setScalar(size*flight.scale*(1-orbitMix*(small.matches?.225:.08)));
+  pivot.position.set(-fx,-fy,-fz+orbitMix*1.62);
+  active.tick(reduced.matches?0:now/1000,p);
+  renderer.render(scene,camera);
+  if(poster.style.opacity!=='0'){poster.style.opacity='0';root.classList.add('webgl')}
+ }
+ function loop(now){
+   if(!document.hidden&&running&&(dirty||drag||busy||scrollJob||!reduced.matches&&now-last>24))render(now);
+   requestAnimationFrame(loop)
+ }
+ const idle=window.requestIdleCallback||((fn)=>setTimeout(fn,500));
+ function prepare(i){
+   if(!watches[i])watches[i]=makeWatch(i);
+   if(i+1<catalog.length)idle(()=>prepare(i+1))
+ }
+ output.addEventListener('webglcontextlost',e=>{e.preventDefault();running=false;root.classList.remove('webgl');poster.style.opacity='1';posterPose()});
+ output.addEventListener('webglcontextrestored',()=>{scene.environment=studio(renderer).texture;dirty=running=true});
+ $('#stage').append(output);resize();show(model);
+ eng={resize,show,update:()=>dirty=true,get current(){return active.group.userData.source||"built-in"},reset,spin:()=>{
+   reset();if(gs&&!reduced.matches)gs.to(spin,{y:TAU,duration:2.45,ease:'power2.inOut',onComplete:()=>spin.y=0});
+   else {orbitCamera.position.set(5,0,8.66);controls.update()}
+ }};
+ requestAnimationFrame(loop);idle(()=>prepare(0))
+}
+start3D().catch(()=>{poster.style.opacity='1';posterPose()});
+</script>
+</body>
+</html>
